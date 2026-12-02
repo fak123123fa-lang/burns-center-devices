@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2B30">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="منظومة الفرقان">
+<title>منظومة الفرقان للأجهزة الطبية</title>
+<link rel="manifest" href="start.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 70% 15%,#1b5a5f,#0B2B30 62%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));min-height:100%}
+.card{width:100%;max-width:390px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px 22px;backdrop-filter:blur(8px);display:flex;flex-direction:column}
+.logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#2ed3b7,#138F7C);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 12px;box-shadow:0 12px 30px rgba(46,211,183,.3)}
+h1{margin:0;text-align:center;font-size:22px;line-height:1.4}
+.sub{margin:4px 0 20px;text-align:center;color:#9fc2bd;font-size:13.5px}
+label{font-size:13px;color:#BFD8D5;margin:8px 0 6px;font-weight:700}
+input{width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;outline:none}
+input:focus{border-color:#2ed3b7}
+.pw{position:relative}.pw input{padding-left:44px}.pw button{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;color:#fff;cursor:pointer}
+.err{color:#ffb4a8;font-size:13px;min-height:20px;margin:8px 0 4px;text-align:center}
+.go{border:0;border-radius:14px;padding:14px;background:linear-gradient(135deg,#2ed3b7,#19B39C);color:#06322f;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.go:disabled{opacity:.65}
+.lnk{border:0;background:none;color:#9fe3d6;font:inherit;font-size:13.5px;font-weight:700;margin-top:12px;cursor:pointer}
+.dest{display:flex;align-items:center;gap:12px;width:100%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:16px;padding:14px;margin-bottom:10px;color:#fff;font:inherit;text-align:right;cursor:pointer}
+.dest i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.dest b{display:block;font-size:15.5px}.dest small{color:#9fc2bd;font-size:12.5px}
+.note{color:#9fc2bd;font-size:12.5px;text-align:center;margin:12px 0 0;line-height:1.7}
+.foot{color:#7FA9A4;font-size:11.5px;margin-top:16px;text-align:center}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#2ed3b7;animation:s 1s linear infinite;margin:20px auto}@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="spin"></div></div>
+<p class="foot">مؤسسة الفرقان البرمجية — رصانة، دقة، أمان</p>
+<script>
+"use strict";
+const URL_='https://jmvbxnmvoqvumsljsqff.supabase.co',KEY='sb_publishable_hKnkJCFz9MudI2wUrbtaxQ_iBYB3kt3',DOM='@orgs.medtech.local',PROJ='jmvbxnmvoqvumsljsqff';
+const $=id=>document.getElementById(id),card=h=>$('card').innerHTML=h;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let MODE={mode:'center',name:'منظومة الفرقان للأجهزة الطبية'},PW='',EM='';
+async function api(path,opt={}){const h={apikey:KEY,'Content-Type':'application/json'};if(opt.tok)h.Authorization='Bearer '+opt.tok;const r=await fetch(URL_+path,{method:opt.method||'POST',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('خطأ '+r.status));e.status=r.status;throw e}return j}
+const pw=async(em,p)=>api('/auth/v1/token?grant_type=password',{body:{email:em,password:p}});
+/* ---------- أين الجلسة المحفوظة لكل وجهة ---------- */
+function hasSession(d){try{if(d.kind==='center'){const c=JSON.parse(LS.get('medtech_cloud_v1')||'null');return !!(c&&c.session)}
+ if(d.kind==='dash'){return !!JSON.parse(LS.get('adm_session_v1')||'null')}
+ if(d.kind==='org'){const c=JSON.parse(LS.get('o:'+d.id+':medtech_cloud_v1')||'null');return !!(c&&c.session)}}catch(e){}return false}
+function urlOf(d){return d.kind==='center'?'app.html':d.kind==='dash'?'admin.html':'org.html?o='+d.id}
+function go(d){LS.set('start_last',JSON.stringify(d));location.replace(urlOf(d))}
+function store(d,j,role){const s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:j.user&&j.user.email,uid:j.user&&j.user.id};
+ if(d.kind==='center'){let c=null;try{c=JSON.parse(LS.get('medtech_cloud_v1')||'null')}catch(e){}c=c&&c.proj===PROJ?c:{version:0,dirty:false,last:null,proj:PROJ};c.session=s;c.role=role||null;LS.set('medtech_cloud_v1',JSON.stringify(c))}
+ else if(d.kind==='dash'){LS.set('adm_session_v1',JSON.stringify({access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at,email:s.email}))}
+ else{LS.set('o:'+d.id+':medtech_cloud_v1',JSON.stringify({session:s,version:0,dirty:false,role:role,last:null,proj:PROJ}));LS.set('__last_org',d.id);LS.set('o:'+d.id+':__org_user',String(s.email||'').replace(DOM,''))}}
+/* ---------- البداية ---------- */
+async function boot(){
+ try{MODE=await api('/rest/v1/rpc/app_mode',{body:{}})||MODE}catch(e){}
+ document.title=MODE.name||document.title;
+ const sw=/[?&]switch=1/.test(location.search);
+ let last=null;try{last=JSON.parse(LS.get('start_last')||'null')}catch(e){}
+ if(!sw&&last&&hasSession(last)&&(last.kind==='center'||MODE.mode==='orgs'||last.kind==='dash'))return go(last);
+ loginView()}
+function loginView(msg){card(`<div class="logo">✚</div><h1>${E(MODE.name||'منظومة الفرقان للأجهزة الطبية')}</h1><p class="sub">الدخول بالحساب الذي يمنحه لك مسؤول المنظومة فقط</p>
+ <label>اسم المستخدم</label><input id="u" dir="ltr" autocapitalize="off" autocomplete="username" spellcheck="false">
+ <label>كلمة السر</label><div class="pw"><input id="p" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button type="button" onclick="const i=$('p');i.type=i.type==='password'?'text':'password'">👁</button></div>
+ <div class="err" id="e">${E(msg||'')}</div><button class="go" id="g" onclick="login()">دخول</button>
+ <button class="lnk" onclick="forgot()">🔑 نسيت كلمة السر؟</button>
+ <p class="note">لا يمكن إنشاء حساب من هنا. للحصول على حساب تواصل مع مسؤول المنظومة.</p>`);const qu=(location.search.match(/[?&]u=([^&#]+)/)||[])[1];if(qu)$('u').value=decodeURIComponent(qu);setTimeout(()=>$(qu?'p':'u').focus(),250)}
+async function login(){let u=$('u').value.trim().toLowerCase(),p=$('p').value,e=$('e'),b=$('g');e.textContent='';if(!u||!p){e.textContent='اكتب اسم المستخدم وكلمة السر';return}
+ const em=u.includes('@')?u:u+DOM;b.disabled=true;b.textContent='جاري الدخول…';
+ try{const j=await pw(em,p);PW=p;EM=em;
+  if(j.user&&j.user.user_metadata&&j.user.user_metadata.must_change){if(!await newPw(j.access_token))return}
+  let D=await api('/rest/v1/rpc/my_destinations',{tok:j.access_token,body:{}})||[];
+  if(MODE.mode!=='orgs')D=D.filter(d=>d.kind==='center'||(d.kind==='dash'&&d.role==='ministry'));
+  if(!D.length){loginView(MODE.mode!=='orgs'?'هذا الحساب غير مفعّل في الوضع الحالي للمنظومة — تواصل مع المسؤول':'هذا الحساب ليست له صلاحية على أي جهة — تواصل مع مسؤول المنظومة');return}
+  if(D.length===1)return enter(D[0],j);
+  window.__D=D;window.__J=j;
+  card(`<div class="logo">✚</div><h1>اختر وجهتك</h1><p class="sub">${E(em.replace(DOM,''))}</p>${D.map((d,i)=>`<button class="dest" onclick="pick(${i})"><i>${d.kind==='center'?'🔥':d.kind==='dash'?'🏛':'🏥'}</i><span><b>${E(d.name)}</b><small>${d.kind==='center'?'تطبيق المركز':d.kind==='dash'?(d.role==='ministry'?'لوحة القيادة — الوزارة':'لوحة القيادة — الدائرة'):'تطبيق المؤسسة'} • ${E({owner:'مالك',viewer:'مشاهد',ministry:'صلاحية كاملة',unit:'دائرة/قطاع'}[d.role]||'')}</small></span></button>`).join('')}<button class="lnk" onclick="loginView()">تبديل الحساب</button>`)}
+ catch(x){const m=String(x.message||'');b.disabled=false;b.textContent='دخول';e.textContent=/invalid/i.test(m)?'اسم المستخدم أو كلمة السر غير صحيحة':(navigator.onLine?'تعذّر الدخول، حاول مرة أخرى':'لا يوجد اتصال — الدخول أول مرة يحتاج إنترنت')}}
+let picked=0;
+async function pick(i){const d=window.__D[i];let j=window.__J;
+ // جلسة مستقلة لكل وجهة (تجنّب تعارض تجديد الجلسات)
+ if(picked++){try{j=await pw(EM,PW)}catch(e){}}
+ enter(d,j)}
+async function enter(d,j){card('<div class="spin"></div><p class="sub">جاري فتح '+E(d.name)+'…</p>');
+ store(d,j,d.kind==='org'?d.role:d.kind==='center'?d.role:null);PW='';
+ if(d.kind==='org'){try{await fetch(URL_+'/functions/v1/org-api?o='+d.id+'&action=event',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+j.access_token},body:JSON.stringify({kind:'login'})})}catch(e){}}
+ go({kind:d.kind,id:d.id||null,name:d.name})}
+/* ---------- نسيت / تغيير كلمة السر ---------- */
+function newPw(tok){return new Promise(res=>{card(`<div class="logo">🔐</div><h1>اختر كلمة سر جديدة</h1><p class="sub">دخلت بكلمة مؤقتة — اختر كلمتك الخاصة (6 أحرف على الأقل)</p>
+ <label>كلمة السر الجديدة</label><input id="n1" type="password" dir="ltr" autocomplete="new-password"><label>أعد كتابتها</label><input id="n2" type="password" dir="ltr" autocomplete="new-password"><div class="err" id="ne"></div><button class="go" id="nb">حفظ والمتابعة</button>`);
+ $('nb').onclick=async()=>{const a=$('n1').value,b=$('n2').value;if(a.length<6){$('ne').textContent='6 أحرف على الأقل';return}if(a!==b){$('ne').textContent='الكلمتان غير متطابقتين';return}
+  try{await api('/auth/v1/user',{method:'PUT',tok,body:{password:a,data:{must_change:false}}});PW=a;res(true)}catch(e){$('ne').textContent='تعذّر الحفظ، حاول مرة أخرى'}}})}
+async function forgot(){const u=(($('u')||{}).value||'').trim().toLowerCase();const e=$('e');if(!u){e.textContent='اكتب اسم المستخدم أولًا';return}e.textContent='⏳ جاري إرسال الطلب…';
+ try{const r=await fetch(URL_+'/functions/v1/mgmt-bot?action=pw_request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u})});const j=await r.json();
+  if(!r.ok){e.textContent={no_approver:'لا يوجد مسؤول متاح للموافقة الآن — تواصل مع مسؤول المنظومة',not_found:'اسم المستخدم غير موجود',not_org_account:'هذا الحساب يُستعاد من مسؤول المنظومة مباشرة',too_many:'محاولات كثيرة، انتظر قليلًا'}[j.error]||'تعذّر الإرسال';return}
+  card(`<div class="logo">⏳</div><h1>بانتظار موافقة المسؤول</h1><p class="sub" style="line-height:1.8">أُرسل طلبك. اترك هذه الشاشة مفتوحة — تظهر كلمة السر المؤقتة هنا تلقائيًا.</p><button class="lnk" onclick="location.reload()">إلغاء</button>`);
+  const t=setInterval(async()=>{try{const s=await fetch(URL_+'/functions/v1/mgmt-bot?action=pw_status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:j.id,token:j.token})}).then(x=>x.json());
+   if(s.status==='approved'){clearInterval(t);loginView();$('u').value=s.username;$('p').value=s.password;$('p').type='text';$('e').textContent='✅ وافق المسؤول — اضغط دخول'}
+   else if(s.status==='rejected'||s.status==='expired'){clearInterval(t);loginView(s.status==='rejected'?'رُفض الطلب — تواصل مع المسؤول':'انتهت مهلة الطلب')}}catch(x){}},4000)}
+ catch(x){e.textContent='لا يوجد اتصال بالإنترنت'}}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+</script>
+</body>
+</html>

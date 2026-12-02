@@ -32,7 +32,7 @@ const rnd = (set, n) => { const a = new Uint32Array(n); crypto.getRandomValues(a
 const genPw = () => rnd("ABCDEFGHJKLMNPQRSTUVWXYZ", 1) + rnd("abcdefghjkmnpqrstuvwxyz", 3) + "-" + rnd("23456789", 2) + rnd("abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ", 2);
 const okId = (o) => /^[a-z0-9]{4,40}$/.test(o);
 const okUser = (u) => /^[a-z][a-z0-9_.-]{2,30}$/.test(u);
-const PREFIX = { ministry: "moh", unit: "dir", org: "med" };
+const PREFIX = { ministry: "moh", unit: "dir", org: "med", center: "brn" };
 async function newAccount(prefix, wanted, meta) {
     for (let i = 0; i < 6; i++) {
         const username = wanted && i === 0 ? wanted : prefix + rnd("0123456789", i < 3 ? 4 : 6);
@@ -51,8 +51,8 @@ async function newAccount(prefix, wanted, meta) {
     throw new Error("create_failed");
 }
 async function stillUsed(uid) {
-    const a = await rest(`org_members?user_id=eq.${uid}&select=user_id&limit=1`), b = await rest(`unit_members?user_id=eq.${uid}&select=user_id&limit=1`), c = await rest(`org_admins?user_id=eq.${uid}&select=user_id&limit=1`);
-    return (a && a.length) || (b && b.length) || (c && c.length);
+    const a = await rest(`org_members?user_id=eq.${uid}&select=user_id&limit=1`), b = await rest(`unit_members?user_id=eq.${uid}&select=user_id&limit=1`), c = await rest(`org_admins?user_id=eq.${uid}&select=user_id&limit=1`), d = await rest(`burns_members?user_id=eq.${uid}&select=user_id&limit=1`);
+    return (a && a.length) || (b && b.length) || (c && c.length) || (d && d.length);
 }
 Deno.serve(async (req) => {
     if (req.method === "OPTIONS")
@@ -76,6 +76,12 @@ Deno.serve(async (req) => {
             table = "org_admins";
             can = admin;
             canOwner = admin;
+        }
+        else if (scope === "center") {
+            table = "burns_members";
+            const r = await crpc(auth, "burns_role", {});
+            can = admin && r === "owner";
+            canOwner = can;
         }
         else if (scope === "unit") {
             const u = String(b.unit || "");
@@ -107,7 +113,7 @@ Deno.serve(async (req) => {
                 return J({ error: "forbidden" }, 403);
             const acc = await newAccount(PREFIX[scope], wanted, { scope, ...key });
             const row = scope === "ministry" ? { user_id: acc.user_id, email: acc.email } : { ...key, user_id: acc.user_id, email: acc.email, role };
-            await rest(table + (scope === "ministry" ? "?on_conflict=user_id" : scope === "unit" ? "?on_conflict=unit_id,user_id" : "?on_conflict=org_id,user_id"), { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: row });
+            await rest(table + (scope === "ministry" || scope === "center" ? "?on_conflict=user_id" : scope === "unit" ? "?on_conflict=unit_id,user_id" : "?on_conflict=org_id,user_id"), { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: row });
             return J({ ok: true, username: acc.username, password: acc.password, user_id: acc.user_id, role });
         }
         const uid = String(b.user_id || "");
@@ -130,7 +136,7 @@ Deno.serve(async (req) => {
             return J({ ok: true, username: String(m[0].email).split("@")[0], password, role: m[0].role || "" });
         }
         if (action === "delete_user") {
-            if (scope === "ministry") {
+            if (scope === "ministry" || scope === "center") {
                 const me = await fetch(SB + "/auth/v1/user", { headers: { apikey: SK, Authorization: auth } }).then((r) => r.json()).catch(() => ({}));
                 if (me && me.id === uid)
                     return J({ error: "cannot_remove_self" }, 400);

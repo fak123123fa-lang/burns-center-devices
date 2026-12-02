@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.11.28.1151"</script>
+<script>window.APP_VERSION="2026.12.02.1643"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1257,6 +1257,9 @@ body.mapp #mApp.ma-dark{--ma-bg:#0d1520;--ma-card:#152131;--ma-ink:#e9eff5;--ma-
 .oc-g button b{font-size:13.5px}.oc-g button small{flex-basis:100%;color:var(--ma-mut);font-size:12px}.oc-g button i{position:absolute;left:14px;font-style:normal;color:var(--ma-pri,#0F5C60);font-size:12px}.oc-g button{position:relative}
 .org-ol{line-height:2;font-size:14.5px;padding-inline-start:22px}
 #orgLogin .ol-fg{border:0;background:none;color:#9fe3d6;font:inherit;font-size:13.5px;font-weight:700;margin-top:12px;cursor:pointer}
+#gateBlock{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 70% 15%,#1b5a5f,#0B2B30 62%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;direction:rtl}
+#gateBlock>div{max-width:360px}#gateBlock h2{margin:8px 0;font-size:20px}#gateBlock p{color:#BFD8D5;line-height:1.8}
+#gateBlock button{margin-top:10px;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,#2ed3b7,#19B39C);color:#06322f;font:inherit;font-weight:800;cursor:pointer}
 
 </style>
 </head><body>
@@ -4889,6 +4892,14 @@ function syncChip(){const sub=document.getElementById('maSub');if(!sub)return;le
  else{k='ok';txt='✅ كل البيانات مرفوعة إلى '+tgt+(t?' • '+t:'')}
  c.className='sc-'+k;if(c.textContent!==txt)c.textContent=txt}
 setInterval(syncChip,2000);window.addEventListener('online',syncChip);window.addEventListener('offline',syncChip);
+// ===== بوابة الدخول: لا استخدام بدون حساب يمنحه المسؤول (النسخة المنشورة فقط) =====
+if(window.__HOSTED&&!window.__ORG){
+ const C0=(()=>{try{return JSON.parse(localStorage.getItem('medtech_cloud_v1')||'null')}catch(e){return null}})();
+ if(!C0||!C0.session){location.replace('start.html');}
+ else{setTimeout(async()=>{try{const C=JSON.parse(localStorage.getItem('medtech_cloud_v1')||'null');if(!C||!C.session)return location.replace('start.html');
+   const r=await fetch('https://jmvbxnmvoqvumsljsqff.supabase.co/rest/v1/rpc/burns_role',{method:'POST',headers:{apikey:'sb_publishable_hKnkJCFz9MudI2wUrbtaxQ_iBYB3kt3',Authorization:'Bearer '+C.session.access_token,'Content-Type':'application/json'},body:'{}'});
+   if(r.ok){const role=await r.json();if(role!=='owner'&&role!=='viewer'){const o=document.createElement('div');o.id='gateBlock';o.innerHTML='<div><div style="font-size:46px">⛔</div><h2>لا تملك صلاحية على تطبيق المركز</h2><p>هذا الحساب لم يُمنح صلاحية الدخول. تواصل مع مسؤول المنظومة.</p><button onclick="try{localStorage.removeItem(\'medtech_cloud_v1\')}catch(e){};location.replace(\'start.html?switch=1\')">تبديل الحساب</button></div>';document.body.appendChild(o)}}}catch(e){}},2500)}
+}
 // ===== مؤشر بدون إنترنت =====
 function net(){let b=document.getElementById('netBar');
  if(navigator.onLine){if(b){b.classList.remove('on');setTimeout(()=>b&&!navigator.onLine||b&&b.remove(),400)}return}
