@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.06.1900"</script>
+<script>window.APP_VERSION="2026.12.06.1930"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1287,6 +1287,11 @@ body.mapp #mApp.ma-dark{--ma-bg:#0d1520;--ma-card:#152131;--ma-ink:#e9eff5;--ma-
 .dc-ga{display:flex}.dc-ga button{flex:1;border:0;border-top:1px solid #e1e8ee;background:#fff;padding:9px 4px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.dc-ga button+button{border-right:1px solid #e1e8ee}
 #dcLight{position:fixed;inset:0;z-index:100000;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#dcLight img{max-width:96vw;max-height:88vh;object-fit:contain}#dcLight small{color:#ccc}
 @media(max-width:600px){.dc-form{grid-template-columns:1fr}.dc-tiles{grid-template-columns:1fr 1fr;gap:9px}.dc-tile{padding:13px 12px 11px}.dc-tile b{font-size:14px}.dc-tile small{display:none}.dc-tile .dc-ic{width:44px;height:44px;font-size:24px}}
+.ma-tgrid>button{position:relative}.ma-tn{position:absolute;top:6px;left:6px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fff;color:var(--a);font-style:normal;font-size:11.5px;font-weight:900;display:grid;place-items:center;box-shadow:0 1px 4px #0003}
+.ma-snap{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#0b6b5f,#19b39c);color:#fff;font:inherit;text-align:right;cursor:pointer;box-shadow:0 6px 18px #19b39c40}.ma-snap>i{font-style:normal;font-size:30px;width:50px;height:50px;border-radius:16px;background:#ffffff26;display:grid;place-items:center}.ma-snap b{display:block;font-size:16.5px}.ma-snap small{opacity:.9;font-size:12.5px}
+.ma-tiles-h small[onclick]{cursor:pointer;color:var(--ma-acc,#0f8a7e);font-weight:800}
+body.mapp #maBody .pagehead.dc-ph{display:none}body.mapp #maBody .dc-tools{display:flex;gap:8px;margin-bottom:10px}body.mapp #maBody .dc-tools .btn{flex:1}
+html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.secondary){display:none}body.mapp #maBody .dc-cathead b{font-size:15px}
 </style>
 </head><body>
 <div id="splash"><div class="pulse"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
@@ -1582,7 +1587,7 @@ function deviceImageData(d){
 function deviceImageHTML(d,extra=''){return `<img class="device-type-image ${extra}" src="${deviceImageData(d)}" alt="صورة توضيحية لـ ${esc(deviceName(d))}" loading="lazy" onerror="this.onerror=null;this.src=deviceIllustrationData(devices.find(x=>deviceName(x)===this.alt.replace('صورة توضيحية لـ ',''))||{});"><div class="device-image-caption">صورة حقيقية مرجعية لنوع الجهاز — قد لا تطابق الموديل المسجل</div>`}
 function statusText(d){let s=norm(d['الحالة']);if(s.includes('عاطل')||s.includes('متوقف')||s.includes('خارج الخدمة'))return 'عاطل';if(s.includes('صالح')||s.includes('يعمل')||s.includes('فعال'))return 'صالح';if(s.includes('صيان'))return 'قيد الصيانة';return d['الحالة']||'غير محدد'}
 function badgeStatus(s){let n=norm(s);let cls=n.includes('عاطل')||n.includes('منتهي')?'red':n.includes('صالح')||n.includes('ساري')||n.includes('مكتمل')||n.includes('منجز')?'green':n.includes('قيد')||n.includes('قريب')||n.includes('مستحق')||n.includes('جديد')?'amber':'gray';return `<span class="badge ${cls}">${esc(s||'غير محدد')}</span>`}
-function go(v){currentView=v;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active','printing'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('viewTitle').textContent=titles[v]||v;document.getElementById('sidebar').classList.remove('open');renderView(v);window.scrollTo({top:0,behavior:'smooth'})}
+function go(v){currentView=v;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active','printing'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('viewTitle').textContent=titles[v]||v;document.getElementById('sidebar').classList.remove('open');renderView(v);window.scrollTo(0,0)}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 function renderView(v){({dashboard:refreshDashboard,devices:renderDevices,locations:renderLocations,labels:renderLabels,faults:renderFaults,maintenance:renderMaintenance,preventive:renderPreventive,hse:renderHSE,warehouse:renderWarehouse,warranty:renderWarranty,archive:renderArchive,'electronic-archive':renderBooks,'interactive-maps':renderInteractiveMap,reports:renderReports,staff:renderStaff,settings:renderSettings,'ai-assistant':()=>{}}[v]||(()=>{}))()}
@@ -3800,7 +3805,7 @@ const HB='medtech_home_btns';const homeBtns=()=>{let k;try{k=JSON.parse(localSto
 window.homeEdit=function(){let k;try{k=JSON.parse(localStorage.getItem(HB)||'null')}catch(e){}if(!Array.isArray(k)||!k.length)k=['fault','maint','inv','letter','scan','month','docs','snap'];
  modal('✏️ اختر أزرار الشاشة الرئيسية',`<p class="muted">اختر حتى 8 أزرار تستعملها كثيرًا.</p><div class="hbgrid">${Object.entries(CAT).map(([id,[i,t]])=>`<label class="hbopt"><input type="checkbox" value="${id}" ${k.includes(id)?'checked':''} onchange="const c=document.querySelectorAll('.hbopt input:checked');if(c.length>8){this.checked=false;toast('الحد الأقصى 8 أزرار',true)}"><span>${i}</span><b>${t}</b></label>`).join('')}</div>`,
  `<button class="btn secondary" onclick="localStorage.removeItem('${HB}');closeModal();renderHome()">↺ الافتراضي</button><button class="btn" onclick="const v=[...document.querySelectorAll('.hbopt input:checked')].map(x=>x.value);if(!v.length){toast('اختر زرًا واحدًا على الأقل',true);return}localStorage.setItem('${HB}',JSON.stringify(v));closeModal();renderHome();toast('✓ حُفظت أزرارك')">💾 حفظ</button>`)};
-const KEEP=['home','devices','faults','maintenance','reports'];
+const KEEP=['home','devices','faults','maintenance','docs','reports'];
 
 /* ---------- القائمة الجانبية المختصرة ---------- */
 function setupNav(){const first=document.querySelector('.navbtn[data-view="dashboard"]');if(!first||$('nav-home'))return;
@@ -4500,17 +4505,17 @@ let tab=LS.get('mapp_tab','home'),fDept='',fSt='',q='',shown=40,workSeg='faults'
 function shell(){if($('mApp'))return;const el=document.createElement('div');el.id='mApp';el.innerHTML=`
  <header class="ma-head"><div class="ma-title"><b id="maTitle">الرئيسية</b><small id="maSub"></small></div><button class="ma-ic" onclick="appShare()" title="مشاركة التطبيق">🔗</button><button class="ma-ic" onclick="maTheme()" title="الألوان">🎨</button><button class="ma-ic" onclick="maCloud()" id="maCloud" title="الحفظ الأونلاين">☁️</button></header>
  <main class="ma-body" id="maBody"></main>
- <nav class="ma-tabs">${[['home','🏠','الرئيسية'],['devices','🏥','الأجهزة'],['add','＋',''],['work','🔧','العمل'],['more','☰','المزيد']].map(([k,i,t])=>k==='add'?`<button class="ma-fab" onclick="maAdd()" aria-label="إضافة">＋</button>`:`<button data-t="${k}" onclick="maTab('${k}')"><i>${i}</i><span>${t}</span><em class="ma-badge" id="mb-${k}" hidden></em></button>`).join('')}</nav>
+ <nav class="ma-tabs">${[['home','🏠','الرئيسية'],['devices','🏥','الأجهزة'],['add','＋',''],['docs','🗂️','الأرشيف'],['more','☰','المزيد']].map(([k,i,t])=>k==='add'?`<button class="ma-fab" onclick="maAdd()" aria-label="إضافة">＋</button>`:`<button data-t="${k}" onclick="maTab('${k}')"><i>${i}</i><span>${t}</span><em class="ma-badge" id="mb-${k}" hidden></em></button>`).join('')}</nav>
  <div class="ma-sheet-back" id="maBack" onclick="if(event.target===this)maClose()"><div class="ma-sheet" id="maSheet"><div class="ma-grab"></div><div id="maSheetIn"></div></div></div>`;
  document.body.appendChild(el);
  let sy=0;const sh=$('maSheet');sh.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});sh.addEventListener('touchend',e=>{if(sh.scrollTop<=0&&e.changedTouches[0].clientY-sy>90)maClose()},{passive:true});
  $('maBody').addEventListener('scroll',()=>{if(tab==='devices'){const b=$('maBody');if(b.scrollTop+b.clientHeight>b.scrollHeight-400&&shown<filtered().length){shown+=40;renderDevices2(true)}}},{passive:true})}
 window.maTab=function(t){vib();tab=t;LS.set('mapp_tab',t);if(t==='devices')shown=40;render();$('maBody').scrollTop=0};
 function render(){document.querySelectorAll('.ma-tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- const T={home:'الرئيسية',devices:'الأجهزة الطبية',work:'العمل اليومي',more:'المزيد'};$('maTitle').textContent=T[tab]||'';
- $('maSub').textContent=tab==='home'?new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}):tab==='devices'?(db.devices||[]).length+' جهاز':'';
- ({home:renderHome2,devices:renderDevices2,work:renderWork,more:renderMore}[tab]||renderHome2)();badges();cloudIcon()}
-function badges(){const o=openFaults().length,p=pmDue().length;const b=$('mb-work');if(b){b.hidden=!(o+p);b.textContent=o+p}}
+ const T={home:'الرئيسية',devices:'الأجهزة الطبية',work:'البلاغات والصيانة',docs:'الأرشيف والكتب',more:'المزيد'};$('maTitle').textContent=T[tab]||'';
+ $('maSub').textContent=tab==='docs'?((db.docs||[]).length+' سجل'):tab==='home'?new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long'}):tab==='devices'?(db.devices||[]).length+' جهاز':'';
+ ({home:renderHome2,devices:renderDevices2,work:renderWork,docs:()=>{if(window.DOCS)DOCS.render()},more:renderMore}[tab]||renderHome2)();badges();cloudIcon()}
+function badges(){const o=openFaults().length,p=pmDue().length;const b=$('mb-home');if(b){b.hidden=!(o+p);b.textContent=o+p}}
 function cloudIcon(){try{const m=JSON.parse(LS.get('medtech_cloud_v1','{}'));$('maCloud').classList.toggle('on',!!m.session)}catch(e){}}
 window.maCloud=()=>{try{openCloud()}catch(e){}};
 const openFaults=()=>(db.faults||[]).filter(f=>!CLOSED.test(String(f.status||'')));
@@ -4528,11 +4533,12 @@ function renderHome2(){if(!(db.devices||[]).length){$('maBody').innerHTML=`<div 
  $('maBody').innerHTML=`<section class="ma-hero"><div class="ma-hero-t"><div><small>${g} 👋</small><h2>${B.engineer?E(String(B.engineer).split(' ').slice(0,2).join(' ')):'وحدة الأجهزة الطبية'}</h2><p>${D.length} جهاز • ${new Set(D.map(LOC)).size} قسم</p></div>
  <div class="ma-ring" style="--p:${pct}"><b>${pct}%</b><span>جاهزية</span></div></div>
  <div class="ma-hero-s">${[['ok','صالح',c.ok,'صالح'],['bad','عاطل',c.bad,'عاطل'],['warn','صيانة',c.warn,'قيد الصيانة']].map(([k,l,n,f])=>`<button onclick="maGoSt('${f}')"><b data-n="${n}">${n}</b><span><i class="${k}"></i>${l}</span></button>`).join('')}</div></section>
- <section class="ma-tiles"><div class="ma-tiles-h"><b>الأدوات الرئيسية</b><small>اضغط للبدء</small></div><div class="ma-tgrid">${[['🏥','الأجهزة',"maView2('list')",'#0f8a7e','#14b8a6'],['📋','الجرد Excel','maInv()','#1d7a45','#34c26f'],['🔳','الباركود',"maView2('qr')",'#5b3cc4','#8b6cf0'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)','#b4235f','#ec5f95'],
- ['🖨️','طباعة الجرد',"XP.run('devices','pdf',{})",'#2a5fb4','#5b8def'],['📑','التقارير','reportsHub()','#0b6f8a','#2bb3d6'],['🚨','بلاغ عطل','maFault()','#b3261e','#ef6352'],['🔧','صيانة','maMaint()','#0b7a70','#2fc0b0'],
- ['📥','تحديث من Excel','xlsUpdate()','#7a4b0b','#e39a2d'],['⭐','تقييم الأجهزة','evalView()','#a17700','#f2c21b'],['📷','مسح باركود','maScan()','#37474f','#78909c'],['↗','مشاركة','maShareAll()','#4527a0','#7e57c2'],
- ['🗓️','الجرد السنوي','paperInv()','#00695c','#26a69a'],['📢','البلاغات',"maTab('work')",'#c62828','#ff7043'],['🛡️','الضمانات','rpWarr()','#1565c0','#42a5f5'],['🤖','بوت تلغرام','maBot()','#0277bd','#29b6f6']].map(([i,t,f,a,b])=>`<button onclick="${f}" style="--a:${a};--b:${b}"><i>${i}</i><span>${t}</span></button>`).join('')}</div></section>
- <section class="ma-week"><div class="ma-week-h"><b>آخر 7 أيام</b><span><i class="f"></i>أعطال <i class="m"></i>صيانات</span></div><div class="ma-bars">${wk.map((x,i)=>`<div><span><i class="f" style="height:${Math.round(x.n/mx*100)}%"></i><i class="m" style="height:${Math.round(x.m/mx*100)}%"></i></span><small>${dn[new Date(x.d).getDay()]}</small></div>`).join('')}</div></section>
+ <section class="ma-tiles"><div class="ma-tiles-h"><b>العمل اليومي</b><small>أهم ما تحتاجه</small></div><div class="ma-tgrid">${[['🏥','الأجهزة',"maView2('list')",'#0f8a7e','#14b8a6'],['🚨','بلاغ عطل','maFault()','#b3261e','#ef6352'],['🔧','صيانة','maMaint()','#0b7a70','#2fc0b0'],['📢','البلاغات والصيانة',"maTab('work')",'#c62828','#ff7043',(F.length+P.length)||''],
+ ['📷','مسح باركود','maScan()','#37474f','#78909c'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)','#b4235f','#ec5f95'],['📑','التقارير والجرد','reportsHub()','#0b6f8a','#2bb3d6'],['🗓️','الجرد السنوي','paperInv()','#00695c','#26a69a']].map(([i,t,f,a,b,n])=>`<button onclick="${f}" style="--a:${a};--b:${b}"><i>${i}</i><span>${t}</span>${n?`<em class="ma-tn">${n}</em>`:''}</button>`).join('')}</div></section>
+ <section class="ma-tiles ma-arch"><div class="ma-tiles-h"><b>🗂️ الأرشيف والكتب</b><small onclick="docOpen('')">عرض الكل ‹</small></div>
+ <button class="ma-snap" onclick="docOpen('');setTimeout(docQuick,250)"><i>📸</i><span><b>أرشفة مباشرة</b><small>صوّر كتابًا أو ارفع ملفًا الآن مع كتابة</small></span></button>
+ <div class="ma-tgrid">${(window.DOCS?DOCS.cats.filter(c=>c.k!=='quick'):[]).map(c=>`<button onclick="docOpen('${c.k}')" style="--a:${c.c};--b:${c.c}cc"><i>${c.i}</i><span>${E(c.t.replace('الكتب الإدارية المرفوعة بخصوص الأجهزة','الكتب الإدارية').replace('كتب البرنامج الوزاري (هرمس)','كتب هرمس').replace('المركز سعة 50 سرير وأقل','المركز 50 سرير'))}</span>${DOCS.count(c.k)?`<em class="ma-tn">${DOCS.count(c.k)}</em>`:''}</button>`).join('')}<button onclick="docOpen('')" style="--a:#455a64;--b:#78909c"><i>🗂️</i><span>كل الأرشيف</span></button></div></section>
+ 
  <h3 class="ma-h">يحتاج انتباهك ${items.length?`<em>${items.length}</em>`:''}</h3>
  ${items.length?`<div class="ma-list">${items.map(x=>`<div class="ma-item ${x.c}"><i>${x.i}</i><div><b>${E(x.t)}</b><small>${E(x.s)}</small></div><button onclick="${x.a}">${x.b}</button></div>`).join('')}</div>`:`<div class="ma-empty"><i>✅</i><b>كل شيء تمام</b><span>لا بلاغات مفتوحة ولا صيانة مستحقة.</span></div>`}`}
 window.maImport=function(){let i=document.getElementById('maImpIn');if(!i){i=document.createElement('input');i.type='file';i.id='maImpIn';i.accept='.json,application/json';i.hidden=true;i.onchange=e=>{try{restoreJSON(e)}catch(x){toast('تعذّر قراءة الملف',true)}setTimeout(()=>{tab='home';render()},700)};document.body.appendChild(i)}i.value='';i.click()};
@@ -4747,7 +4753,7 @@ window.maSaveDev=async function(u){const g=id=>($(id)?.value||'').trim();const n
  if(!u){tab='devices';q='';fDept='';fSt=''}render();setTimeout(()=>maDev(d._uid),250)};
 
 /* ---------------- ➕ ---------------- */
-window.maAdd=function(){vib();sheet(`<h3 class="ma-st">ماذا تريد أن تضيف؟</h3><div class="ma-addgrid">${[['🚨','بلاغ عطل','maFault()','#c0392b'],['🔧','صيانة','maMaint()','#0f8a7e'],['🏥','جهاز جديد','maEdit()','#2f6fd6'],['📝','كتاب رسمي',"maFull('letters')",'#7451c9']].map(([i,t,f,c])=>`<button onclick="${f}" style="--c:${c}"><i>${i}</i><b>${t}</b></button>`).join('')}</div>`)};
+window.maAdd=function(){vib();sheet(`<h3 class="ma-st">ماذا تريد أن تضيف؟</h3><div class="ma-addgrid">${[['🚨','بلاغ عطل','maFault()','#c0392b'],['🔧','صيانة','maMaint()','#0f8a7e'],['🏥','جهاز جديد','maEdit()','#2f6fd6'],['📸','أرشفة كتاب',"docOpen('');setTimeout(docQuick,250)",'#14895c'],['📝','كتاب رسمي',"maFull('letters')",'#7451c9']].map(([i,t,f,c])=>`<button onclick="${f}" style="--c:${c}"><i>${i}</i><b>${t}</b></button>`).join('')}</div>`)};
 
 /* ---------------- العمل ---------------- */
 function repInfo(f){const nm=f.reporterName||'',ph=f.reporterPhone||'';if(!nm&&!ph&&!f.photoId)return f.reporter?`<div class="ma-rep"><span>👤 ${E(f.reporter)}</span></div>`:'';const intl=ph.replace(/^0/,'964');
@@ -4765,16 +4771,12 @@ window.maWork=k=>{vib();workSeg=k;renderWork()};
 /* ---------------- المزيد ---------------- */
 function renderMore(){let pend=0;try{pend=window.MORE?MORE.pending().length:0}catch(e){}
  const G=(t,rows)=>`<h4 class="ma-h4">${t}</h4><div class="ma-menu">${rows.map(([i,l,f,x])=>`<button onclick="${f}"><i>${i}</i><span>${l}</span>${x?`<em>${x}</em>`:''}<b>‹</b></button>`).join('')}</div>`;
- $('maBody').innerHTML=G('الجرد والتقارير',[['🗓️','الجرد السنوي الورقي (تصوير وتعديل)','paperInv()'],['📋','جرد سنوي من بيانات الأجهزة','annualInv()'],['📑','مركز التقارير','reportsHub()'],['📊','الجرد العام — Excel',"maInv()"],['🖨️','الجرد العام — PDF',"XP.run('devices','pdf',{})"],['⭐','تقييم الأجهزة','evalView()'],['🗓️','تقرير الشهر','openMonthly()']])+
- G('الباركود والصور',[['🏷️','طباعة ملصقات الباركود (6–8 بالصفحة)','printLabelsFor(db.devices)'],['🔳','قسم الباركود',"maView2('qr')"],['📷','مسح باركود','maScan()'],['📸','صور الأجهزة',"maTour()",(()=>{const S=PH.stats();return (S.own+S.type)+'/'+S.total})()],['↗','مشاركة كل الأجهزة','maShareAll()']])+
- G('🗂️ الأرشيف والكتب',[['📸','أرشفة مباشرة (تصوير أو ملف)',"docOpen('');setTimeout(docQuick,350)"]].concat((window.DOCS?DOCS.cats.filter(c=>c.k!=='quick'):[]).map(c=>[c.i,c.t,"docOpen('"+c.k+"')",DOCS.count(c.k)||''])).concat([['🗂️','كل الأرشيف',"docOpen('')",(db.docs||[]).length||'']]))+
- G('الوزارة والمتابعة',[['📌','بانتظار النقل للوزاري',"maFull('mohq')",pend||''],['🏛️','البرنامج الوزاري (مطابقة Excel)',"maFull('moh')"],['⚡','السلامة الكهربائية والمعايرة',"maFull('safety')"],['♻️','خطة الإحلال',"maFull('lifecycle')"],['🏢','الشركات والوكلاء',"maFull('vendors')"],['📝','الكتب الرسمية',"maFull('letters')"]])+
- G('البيانات',[['📥','تحديث الأجهزة من Excel','xlsUpdate()'],['📂','استيراد نسخة بيانات (JSON)','maImport()'],['📤','حفظ نسخة من بياناتي','maExport()'],['💾','حفظ نسخة مع الصور','exportWithPhotos()']])+
- G('البلاغات من الملصقات',[['📲','رقم واتساب لاستلام البلاغات',"maEngWa()",(localStorage.getItem('eng_wa')||'').replace(/\D/g,'')?'✓':'']])+
- G('التحديثات',[['🔄','حدّث التطبيق','appCheckUpdate(true)','الإصدار '+E(window.APP_VERSION||'')],['✨','ما الجديد','appWhatsNew()'],['⚙️','التحديث التلقائي عند الفتح','maAutoUpd()',LS.get('app_autoupd','1')!=='0'?'مفعّل':'متوقف']])+
-  G('المشاركة والمؤسسات',[['🔗','مشاركة التطبيق (رابط وباركود)','appShare()'],['🏢','لوحة التحكم بالمؤسسات',"window.open('https://fak123123fa-lang.github.io/burns-center-devices/admin.html','_blank')"]])+
-  G('الإعدادات',[['🎨','الألوان والمظهر','maTheme()'],['🤖','الطيار الآلي',"maFull('autopilot')"],['☁️','الحفظ الأونلاين','openCloud()'],['✈️','بوت تلغرام','openBot()'],['📲','تثبيت على الهاتف','openInstall()'],['👤','اسمي في البلاغات',"maMe()",E(LS.get('ma_me',''))],['🔤','حجم الخط','maFont()']])+
- `<button class="ma-full" onclick="setMapp(false)">🧩 فتح النظام الكامل (كل الأقسام)</button><p class="ma-foot">مؤسسة الفرقان البرمجية — رصانة، دقة، أمان</p>`}
+ $('maBody').innerHTML=G('التقارير والجرد',[['📑','مركز التقارير','reportsHub()'],['🗓️','الجرد السنوي الورقي','paperInv()'],['📋','جرد سنوي من البيانات','annualInv()'],['📊','الجرد العام — Excel',"maInv()"],['🖨️','الجرد العام — PDF',"XP.run('devices','pdf',{})"],['🗓️','تقرير الشهر','openMonthly()'],['⭐','تقييم الأجهزة','evalView()'],['🛡️','الضمانات','rpWarr()']])+
+ G('الباركود والصور',[['🏷️','طباعة ملصقات الباركود','printLabelsFor(db.devices)'],['🔳','قسم الباركود',"maView2('qr')"],['📸','صور الأجهزة',"maTour()",(()=>{const S=PH.stats();return (S.own+S.type)+'/'+S.total})()],['↗','مشاركة كل الأجهزة','maShareAll()']])+
+ G('الوزارة',[['📌','بانتظار النقل للوزاري',"maFull('mohq')",pend||''],['🏛️','البرنامج الوزاري (مطابقة Excel)',"maFull('moh')"],['📝','الكتب الرسمية',"maFull('letters')"],['⚡','السلامة والمعايرة',"maFull('safety')"],['♻️','خطة الإحلال',"maFull('lifecycle')"],['🏢','الشركات والوكلاء',"maFull('vendors')"]])+
+ G('البيانات',[['☁️','الحفظ الأونلاين','openCloud()'],['📥','تحديث الأجهزة من Excel','xlsUpdate()'],['📤','حفظ نسخة من بياناتي','maExport()'],['💾','نسخة مع الصور','exportWithPhotos()'],['📂','استيراد نسخة (JSON)','maImport()']])+
+ G('الإعدادات',[['🔄','حدّث التطبيق','appCheckUpdate(true)','الإصدار '+E(window.APP_VERSION||'')],['🎨','الألوان والمظهر','maTheme()'],['🔤','حجم الخط','maFont()'],['👤','اسمي في البلاغات',"maMe()",E(LS.get('ma_me',''))],['📲','رقم واتساب للبلاغات',"maEngWa()",(localStorage.getItem('eng_wa')||'').replace(/\D/g,'')?'✓':''],['✈️','بوت تلغرام','openBot()'],['🤖','الطيار الآلي',"maFull('autopilot')"],['🔗','مشاركة التطبيق','appShare()'],['📲','تثبيت على الهاتف','openInstall()'],['🏢','لوحة المؤسسات',"window.open('https://fak123123fa-lang.github.io/burns-center-devices/admin.html','_blank')"],['✨','ما الجديد','appWhatsNew()'],['⚙️','التحديث التلقائي','maAutoUpd()',LS.get('app_autoupd','1')!=='0'?'مفعّل':'متوقف']])+
+ `<button class="ma-full" onclick="setMapp(false)">🧩 النظام الكامل (للحاسبة)</button><p class="ma-foot">مؤسسة الفرقان البرمجية — رصانة، دقة، أمان</p>`}
 window.maAutoUpd=function(){const on=LS.get('app_autoupd','1')!=='0';LS.set('app_autoupd',on?'0':'1');toast(on?'التحديث التلقائي متوقف — سيظهر لك زر «حدّث الآن» فقط':'✓ التحديث التلقائي مفعّل');renderMore()};
 window.maMe=function(){const v=prompt('اسمك (يُكتب في البلاغات والصيانات):',LS.get('ma_me',''));if(v!=null){LS.set('ma_me',v.trim());renderMore()}};
 window.maFont=function(){sheet(`<h3 class="ma-st">🔤 حجم الخط</h3><div class="ma-seg">${['صغير','عادي','كبير','كبير جدًا'].map((l,i)=>`<button class="${+LS.get('medtech_fs','1')===i?'on ok':''}" onclick="localStorage.setItem('medtech_fs','${i}');fontStep(0);maFont()">${l}</button>`).join('')}</div>`)};
@@ -5028,7 +5030,7 @@ async function rmCloud(paths){const K=await tok();if(!K||!K.tok||!paths.length)r
 let syncing=false;
 async function syncFiles(){if(syncing||!navigator.onLine)return;syncing=true;let ch=0;try{for(const d of D())for(const f of d.files||[])if(!f.c){try{if(await upOne(f))ch++}catch(e){}}}finally{syncing=false}
  if(ch){try{window.saveDB()}catch(e){}if(currentViewIsDocs())render()}}
-const currentViewIsDocs=()=>{const v=$('view-docs');return v&&v.classList.contains('active')};
+const currentViewIsDocs=()=>{if(document.body.classList.contains('mapp'))return localStorage.getItem('mapp_tab')==='docs';const v=$('view-docs');return v&&v.classList.contains('active')};
 window.addEventListener('online',()=>setTimeout(syncFiles,1500));
 
 async function getFile(f){let v=await fget(f.f);if(v&&v.blob)return v;v=await downOne(f);return v}
@@ -5043,8 +5045,9 @@ function card(d){const c=CM[d.cat]||CATS[5],f=(d.files||[]),fi=f.find(x=>isImg(x
  <span class="dc-meta">${CUR?'':`<em style="background:${c.c}">${c.i} ${E(c.t)}</em>`}${dev?`<em class="dv">🔧 ${E(dev['أسم الجهاز']||'')} #${E(dev._seq||'')}</em>`:''}${f.length?`<em class="ft">📎 ${f.length}</em>`:''}${f.length?(pend?'<em class="pd">⏳ بانتظار الرفع</em>':'<em class="ok">☁️ محفوظ أونلاين</em>'):''}</span></div></div>`}
 async function thumbs(root){for(const el of root.querySelectorAll('[data-th]')){const k=el.dataset.th;let v=await fget(k+':t');if(!v){const d=D().find(x=>(x.files||[]).some(f=>f.f===k)),f=d&&d.files.find(f=>f.f===k);if(f&&f.c&&navigator.onLine){await downOne(f);v=await fget(k+':t')}}
  if(v&&v.blob){el.style.backgroundImage=`url(${URL.createObjectURL(v.blob)})`;el.textContent=''}}}
-function render(){const v=$('view-docs');if(!v)return;const ed=canEdit();
- const top=`<div class="pagehead"><div><h3>🗂️ الأرشيف والكتب</h3><p>كل كتب الأجهزة والطلبات وأوراقها في مكان واحد — صورة أو ملف مع كتابة، وتُحفظ أونلاين.</p></div><div class="top-actions">${ed?`<button class="btn" onclick="docQuick()">📸 أرشفة مباشرة</button><button class="btn secondary" onclick="docNew('${CUR||''}')">＋ إضافة</button>`:''}</div></div>
+const inMapp=()=>document.body.classList.contains('mapp')&&localStorage.getItem('mapp_tab')==='docs';
+function render(){const v=inMapp()?$('maBody'):$('view-docs');if(!v)return;const ed=canEdit();
+ const top=(inMapp()?`<div class="dc-tools">${ed?`<button class="btn" onclick="docQuick()">📸 أرشفة مباشرة</button><button class="btn secondary" onclick="docNew('${CUR||''}')">＋ إضافة</button>`:''}</div>`:'')+`<div class="pagehead dc-ph"><div><h3>🗂️ الأرشيف والكتب</h3><p>كل كتب الأجهزة والطلبات وأوراقها في مكان واحد — صورة أو ملف مع كتابة، وتُحفظ أونلاين.</p></div><div class="top-actions">${ed?`<button class="btn" onclick="docQuick()">📸 أرشفة مباشرة</button><button class="btn secondary" onclick="docNew('${CUR||''}')">＋ إضافة</button>`:''}</div></div>
  <div class="dc-search"><input class="field" id="dcQ" placeholder="🔎 ابحث: عنوان، رقم كتاب، جهة، جهاز، كلمة من النص…" value="${E(Q)}" oninput="docSearch(this.value)"></div>`;
  const q=Q.trim().toLowerCase();
  if(!CUR&&!q){const tiles=CATS.map(c=>{const n=count(c.k),last=D().filter(d=>d.cat===c.k).sort((a,b)=>(b.date||b.at||'').localeCompare(a.date||a.at||''))[0];
@@ -5057,9 +5060,9 @@ function render(){const v=$('view-docs');if(!v)return;const ed=canEdit();
    +(L.length?`<div class="dc-list">${L.map(card).join('')}</div>`:`<div class="dc-empty">${q?'لا توجد نتائج.':'لا توجد سجلات بعد.'+(ed?' اضغط «＋ إضافة».':'')}</div>`)}
  thumbs(v);try{const n=$('nc-docs');if(n){n.hidden=true}}catch(e){}}
 window.docSearch=v=>{Q=v||'';clearTimeout(window.__dcT);window.__dcT=setTimeout(()=>{render();const i=$('dcQ');if(i){i.focus();const l=i.value.length;i.setSelectionRange(l,l)}},250)};
-function show(cat){if(cat!==undefined)CUR=cat||null;if(document.body.classList.contains('mapp')&&window.maFull)maFull('docs');else go('docs')}
-window.docCat=k=>{CUR=k||null;Q='';render();window.scrollTo(0,0)};
-window.docOpen=k=>{CUR=k||null;Q='';show();setTimeout(render,60)};
+function show(cat){if(cat!==undefined)CUR=cat||null;if(document.body.classList.contains('mapp')&&window.maTab){maTab('docs')}else go('docs')}
+window.docCat=k=>{CUR=k||null;Q='';render();window.scrollTo(0,0);const mb=$('maBody');if(mb&&inMapp())mb.scrollTop=0};
+window.docOpen=k=>{CUR=k||null;Q='';show()};
 
 /* ---------- نموذج الإضافة/التعديل ---------- */
 let PEND=[],KEEP=[],EDIT=null;
@@ -5135,7 +5138,7 @@ function mount(){if($('view-docs'))return;const content=document.querySelector('
  if(ref&&!document.querySelector('.navbtn[data-view="docs"]')){ref.insertAdjacentHTML('beforebegin',`<button class="navbtn" data-view="docs"><span class="ico">🗂️</span> الأرشيف والكتب</button>`);document.querySelector('.navbtn[data-view="docs"]').addEventListener('click',()=>{CUR=null;Q='';go('docs')})}
  if(window.MR)window.MR.docs=render;
  setTimeout(syncFiles,6000)}
-window.DOCS={cats:CATS,count,open:window.docOpen,sync:syncFiles};
+window.DOCS={cats:CATS,count,open:window.docOpen,sync:syncFiles,render};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mount,300));else setTimeout(mount,300);
 })();
 
