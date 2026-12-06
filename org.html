@@ -11,7 +11,7 @@ try{var F=IDBFactory.prototype,op=F.open,dl=F.deleteDatabase;F.open=function(n,v
 })();</script>
 <link rel="manifest" href="org.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أجهزة المؤسسة">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.06.1340"</script>
+<script>window.APP_VERSION="2026.12.06.1410"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1270,6 +1270,7 @@ body.mapp #mApp.ma-dark{--ma-bg:#0d1520;--ma-card:#152131;--ma-ink:#e9eff5;--ma-
 #gateBlock button{margin-top:10px;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,#2ed3b7,#19B39C);color:#06322f;font:inherit;font-weight:800;cursor:pointer}
 
 .lbl-eco{display:flex;gap:12px;align-items:center;width:100%;text-align:right;border:2px solid #19B39C;background:linear-gradient(135deg,#e9fbf6,#f6fffc);border-radius:20px;padding:13px 15px;margin:6px 0 12px;font:inherit;cursor:pointer;color:inherit}.lbl-eco>span{font-size:30px}.lbl-eco b{display:block;font-size:16.5px;color:#0b6b60}.lbl-eco small{display:block;color:#5b6b78;margin-top:3px;line-height:1.6;font-size:13px}
+.lbl-chk{display:flex;gap:10px;align-items:flex-start;background:#f4f7fb;border:1px solid #dde5ec;border-radius:16px;padding:10px 12px;margin:4px 0;cursor:pointer;text-align:right}.lbl-chk input{width:22px;height:22px;margin-top:3px;accent-color:#19B39C;flex:none}.lbl-chk b{display:block;font-size:15px}.lbl-chk small{display:block;color:#5b6b78;font-size:12.5px;line-height:1.6}
 </style>
 </head><body>
 <div id="splash"><div class="pulse"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
@@ -4042,6 +4043,7 @@ try{localStorage.setItem('medtech_qr_mode','link')}catch(e){}
 window.printLabelsFor=function(list){list=(list||[]).filter(Boolean);if(!list.length){toast('لا توجد أجهزة للطباعة',true);return}window.__lblL=list;const per=+LS.get('lbl_per','8');
  UI(`<h3 class="ma-st">🖨️ طباعة ملصقات الباركود — ${list.length} جهاز</h3>
  <p class="ma-hint">كل ملصق فيه: اسم الجهاز، تسلسلك، تسلسل الوزاري، القسم، الشركة، الموديل، S/N، التنصيب والضمان، مع الباركود وعبارة تنبيه.</p>
+ <label class="lbl-chk"><input type="checkbox" ${LS.get('lbl_chk','0')==='1'?'checked':''} onchange="LS.set('lbl_chk',this.checked?'1':'0')"><span><b>📋 أضف قائمة تحقق للتوزيع</b><small>ورقة بكل الأجهزة مرتبة حسب القسم مع مربع ✔ لتتأكد أن كل جهاز لُصق ملصقه</small></span></label>
  <button class="lbl-eco" onclick="lblGo(24)"><span>🌿</span><div><b>الأوفر للورق — 24 ملصق بالورقة</b><small>كل الأجهزة (${list.length}) في ${((n)=>n+(n>=3&&n<=10?' أوراق':' ورقة'))(Math.ceil(list.length/24))} فقط • باركود + الاسم + التسلسل + القسم + S/N</small></div></button>
  <div class="lbl-opts">${[[8,'8 بالصفحة','حجم متوسط'],[6,'6 بالصفحة','أوضح للمسح'],[4,'4 بالصفحة','كبير']].map(([n,t,s])=>`<button class="${per===n?'on':''}" onclick="lblGo(${n})"><span class="lbl-mini n${n}">${'<i></i>'.repeat(n)}</span><b>${t}</b><small>${s} • ${Math.ceil(list.length/n)} ورقة</small></button>`).join('')}</div>
  <div class="lc-inline"><span>عدد آخر (1–50):</span><input id="lblCus" type="number" min="1" max="50" value="${E(LS.get('lbl_custom','12'))}"><button onclick="lblGo(Math.max(1,Math.min(50,+document.getElementById('lblCus').value||12)))">طباعة</button></div>
@@ -4098,7 +4100,19 @@ window.labelsPdf=async function(list,per,opt){opt=opt||{};toast('⏳ جاري ت
   c.textAlign='center';c.direction='rtl';c.fillStyle='#146c43';c.font=`800 ${Math.round(23*f)}px ${FONT}`;c.fillText(fit(c,'✔ '+ENC,lw-40),x+lw/2,y+lh-nh-gh/2+2);
   c.fillStyle='#7a5a00';c.font=`800 ${Math.round(23*f)}px ${FONT}`;c.fillText(fit(c,'⚠ '+note,lw-40),x+lw/2,y+lh-nh/2+2);
   if(i%8===7)await tick()}
- await flush();cv.width=1;cv.height=1;
+ await flush();
+ /* ميزة: قائمة تحقق للتوزيع — تتأكد أن كل جهاز لُصق ملصقه (اختيارية) */
+ if(opt.check||LS.get('lbl_chk','0')==='1'){const S=list.slice().sort((a,b)=>LOC(a).localeCompare(LOC(b),'ar')||(+a._seq-+b._seq));const rows=[];let pv=null;S.forEach(d=>{const l=LOC(d)||'—';if(l!==pv){rows.push({h:l,n:S.filter(z=>(LOC(z)||'—')===l).length});pv=l}rows.push({d})});
+  const RH=54,top=M+HD+70,per2=Math.floor((H-top-M-FT)/RH),cp=Math.ceil(rows.length/per2);const X={chk:W-M-30,seq:W-M-130,nm:W-M-300,loc:W-M-1300,moh:M+760,sn:M+430,sig:M+40};
+  for(let p=0;p<cp;p++){c.setTransform(SC,0,0,SC,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle';c.direction='rtl';
+   const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#0b4f57');g.addColorStop(1,'#13a08f');c.fillStyle=g;rr(c,M,M,W-2*M,HD,30);c.fill();
+   c.fillStyle='#fff';c.font=`800 56px ${FONT}`;txt(c,'📋 قائمة التحقق من لصق الملصقات — '+list.length+' جهاز',W-M-50,M+68);c.font=`600 32px ${FONT}`;c.globalAlpha=.9;txt(c,'ضع ✔ أمام كل جهاز بعد لصق ملصقه • '+center,W-M-50,M+136);c.globalAlpha=1;c.font=`700 34px ${FONT}`;txt(c,'قائمة '+(p+1)+' من '+cp,M+50,M+68,'left');
+   let yy=M+HD+40;c.fillStyle='#eef4f3';c.fillRect(M,yy-26,W-2*M,52);c.fillStyle='#0b4f57';c.font=`800 28px ${FONT}`;[['✔',X.chk],['تسلسلي',X.seq],['اسم الجهاز',X.nm],['القسم / المكان',X.loc],['الوزاري',X.moh],['S/N',X.sn],['ملاحظة',X.sig+200]].forEach(([t,xx])=>txt(c,t,xx,yy));yy+=RH;
+   rows.slice(p*per2,(p+1)*per2).forEach((r,ri)=>{if(r.h){const cc=(window.locColor&&locColor(r.h))||'#0f8a7e';c.fillStyle=cc;c.globalAlpha=.12;c.fillRect(M,yy-RH/2+4,W-2*M,RH-8);c.globalAlpha=1;c.fillStyle=cc;c.fillRect(W-M-10,yy-RH/2+4,10,RH-8);c.font=`800 30px ${FONT}`;txt(c,'🏥 '+r.h+' — '+r.n+' جهاز',W-M-40,yy)}
+    else{const d=r.d;c.strokeStyle='#9aa9b4';c.lineWidth=3;c.strokeRect(X.chk-34,yy-17,34,34);c.fillStyle='#10202e';c.font=`800 28px ${FONT}`;txt(c,String(d._seq||'—'),X.seq,yy);c.font=`700 27px ${FONT}`;txt(c,fit(c,deviceName(d),X.nm-X.loc-30),X.nm,yy);c.fillStyle='#5b6b78';c.font=`600 25px ${FONT}`;txt(c,fit(c,LOC(d)||'—',X.loc-X.moh-30),X.loc,yy);txt(c,String(d._moh||''),X.moh,yy);txt(c,fit(c,cl(d['سريال نمبر'])||'',X.sn-X.sig-230),X.sn,yy);c.fillStyle='#e3eaee';c.fillRect(M,yy+RH/2-1,W-2*M,2)}
+    yy+=RH});
+   c.fillStyle='#8a99a6';c.font=`500 26px ${FONT}`;c.textAlign='center';c.fillText('مؤسسة الفرقان البرمجية — رصانة، دقة، أمان',W/2,H-M-FT+80);await flush()}}
+ cv.width=1;cv.height=1;
  try{const blob=jpegPdf(jp,Math.round(W*SC),Math.round(H*SC));const name='ملصقات_الباركود_'+(byD?'حسب_القسم_':'')+per+'_بالصفحة_'+today()+'.pdf';window.__lastLbl={blob,name,n:list.length,p:jp.length,first};pdfReady(blob,name,list.length,jp.length)}catch(e){console.warn(e);toast('تعذّر إنشاء الملصقات',true)}
  return [{toDataURL:()=>first}]};
 /* أفضل تقسيم للصفحة لأي عدد من 1 إلى 50 */
@@ -4113,11 +4127,21 @@ function drawCompact(c,d,col,x,y,lw,lh){const r=Math.min(26,Math.min(lw,lh)*.08)
  const tw=lw-sw-fs*1.4;if(tw>fs*4){c.fillStyle='#fff';c.font=`800 ${fs*.78}px ${FONT}`;txt(c,fit(c,'وحدة إدارة الأجهزة الطبية',tw),x+lw-fs*.5,y+bh/2)}
  const by=y+bh+fs*.35,bb=y+lh-ft-fs*.3,ah=bb-by;const wide=lw/ah>1.35;
  const info=[['n',deviceName(d)],['b','تسلسلي '+(d._seq||'—')+'  •  الوزاري '+(d._moh||'—')],['l',LOC(d)],['s',cl(d['سريال نمبر'])?'S/N '+cl(d['سريال نمبر']):'']].filter(v=>v[1]);
- if(wide){const qa=Math.min(ah,lw*.46);qrStyledDraw(c,qrPayloadFor(d),col,x+fs*.4,by+(ah-qa)/2,qa,qa<420);const ix=x+lw-fs*.5,iw=lw-qa-fs*1.4;let yy=by+fs*.75;
-  info.forEach(([k,v])=>{if(yy>bb-fs*.4)return;if(k==='n'){c.fillStyle='#10202e';c.font=`800 ${fs*1.02}px ${FONT}`;wrap2(c,v,iw).forEach(l=>{if(yy<bb-fs*.4){txt(c,l,ix,yy);yy+=fs*1.25}})}else{c.fillStyle=k==='b'?col:'#5b6b78';c.font=`${k==='b'?800:600} ${fs*.78}px ${FONT}`;txt(c,fit(c,v,iw),ix,yy);yy+=fs*1.12}})}
+ if(wide){const qa=Math.min(ah,lw*.44);qrStyledDraw(c,qrPayloadFor(d),col,x+fs*.4,by+(ah-qa)/2,qa,qa<420);const ix=x+lw-fs*.5,iw=lw-qa-fs*1.4;
+  /* الاسم كامل: حتى 3 أسطر مع تصغير الخط تلقائيًا حتى يظهر بالكامل */
+  const nm=String(deviceName(d)||'—');let nf=fs*1.05,NL;for(;nf>=fs*.62;nf-=fs*.04){c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,iw,99);if(NL.length<=3&&NL.every(l=>c.measureText(l).width<=iw))break}
+  c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,iw,99);if(NL.length>3){NL=NL.slice(0,3)}
+  const locT=LOC(d)||'—',snT=cl(d['سريال نمبر']);c.font=`800 ${fs*.78}px ${FONT}`;const LL=wrapN(c,'📍 '+locT,iw,2);const nH=NL.length*nf*1.16,need=nH+fs*1.25+LL.length*fs*.98+fs*.2+(snT?fs*.95:0);let yy=by+Math.max(nf*.6,(ah-need)/2+nf*.6);
+  c.fillStyle='#10202e';c.font=`800 ${nf}px ${FONT}`;NL.forEach(l=>{txt(c,fit(c,l,iw),ix,yy);yy+=nf*1.16});yy+=fs*.12;
+  /* شارة التسلسل + الوزاري */
+  c.font=`900 ${fs*.86}px ${FONT}`;const st='تسلسلي '+(d._seq||'—'),bw=c.measureText(st).width+fs*.9,bhh=fs*1.12;c.fillStyle=col;rr(c,ix-bw,yy-bhh/2,bw,bhh,bhh*.42);c.fill();c.fillStyle='#fff';c.textAlign='center';c.direction='rtl';c.fillText(st,ix-bw/2,yy+1);
+  if(d._moh){c.font=`700 ${fs*.64}px ${FONT}`;const mt='الوزاري '+d._moh;if(c.measureText(mt).width<iw-bw-fs*.5){c.fillStyle='#2f43a8';txt(c,mt,ix-bw-fs*.3,yy)}}yy+=fs*1.2;
+  /* المكان كاملًا */
+  c.font=`800 ${fs*.78}px ${FONT}`;c.fillStyle=col;LL.forEach((l,j)=>{txt(c,j===LL.length-1?fit(c,l,iw):l,ix,yy);yy+=fs*.98});yy+=fs*.12;
+  if(snT&&yy<bb){c.fillStyle='#5b6b78';c.font=`600 ${fs*.64}px ${FONT}`;txt(c,fit(c,'S/N '+snT,iw),ix,yy)}}
  else{const lines=Math.min(2,Math.max(1,Math.floor((ah*.32)/(fs*1.1))));const qa=Math.min(lw-fs*.8,ah-lines*fs*1.15-fs*.2);const qx=x+(lw-qa)/2;qrStyledDraw(c,qrPayloadFor(d),col,qx,by,qa,qa<420);let yy=by+qa+fs*.7;
-  c.textAlign='center';c.direction='rtl';c.fillStyle='#10202e';c.font=`800 ${fs*.9}px ${FONT}`;c.fillText(fit(c,deviceName(d),lw-fs*.6),x+lw/2,yy);yy+=fs*1.1;
-  if(lines>1&&yy<bb){c.fillStyle=col;c.font=`800 ${fs*.74}px ${FONT}`;c.fillText(fit(c,'الوزاري '+(d._moh||'—')+' • '+LOC(d),lw-fs*.6),x+lw/2,yy)}}
+  c.textAlign='center';c.direction='rtl';c.fillStyle='#10202e';let nf2=fs*.9;c.font=`800 ${nf2}px ${FONT}`;while(nf2>fs*.6&&c.measureText(deviceName(d)).width>lw-fs*.6){nf2-=fs*.03;c.font=`800 ${nf2}px ${FONT}`}c.fillText(fit(c,deviceName(d),lw-fs*.6),x+lw/2,yy);yy+=fs*1.1;
+  if(lines>1&&yy<bb){c.fillStyle=col;c.font=`800 ${fs*.74}px ${FONT}`;c.fillText(fit(c,'#'+(d._seq||'—')+' • 📍 '+LOC(d),lw-fs*.6),x+lw/2,yy)}}
  if(ft){c.fillStyle='#7a5a00';c.textAlign='center';c.direction='rtl';c.font=`800 ${Math.min(fs*.7,ft*.5)}px ${FONT}`;c.fillText(fit(c,'⚠ امسح الباركود للإبلاغ عن عطل • حافظ عليه من التلف والسوائل',lw-fs*.6),x+lw/2,y+lh-ft/2+1)}}
 /* ملف PDF خفيف من صور JPEG مباشرة (بدون مكتبات) */
 function jpegPdf(jpgs,wpx,hpx){return jpegPdfMixed(jpgs.map(u=>({u,w:wpx,h:hpx})))}
@@ -4518,6 +4542,7 @@ function renderDevices2(append){const L=filtered(),depts={};(db.devices||[]).for
   <button class="ma-tbtn" onclick="maShareAll()">↗ مشاركة</button></div>
  ${dview==='grid'&&S.none?`<button class="ma-tour" onclick="maTour()"><i>📸</i><span><b>${S.none} جهاز بدون صورة</b><small>صوّر كل نوع مرة واحدة فتظهر الصورة لكل أجهزته</small></span><em>ابدأ ‹</em></button>`:''}
  ${dview==='qr'?`<div class="ma-qhero"><div class="ma-qh-t"><b>🖨️ طباعة ملصقات الباركود</b><small id="maQInfo">${qInfo(L.length)}</small></div>
+  <label class="lbl-chk"><input type="checkbox" ${LS.get('lbl_chk','0')==='1'?'checked':''} onchange="LS.set('lbl_chk',this.checked?'1':'0')"><span><b>📋 أضف قائمة تحقق للتوزيع</b><small>مربع ✔ لكل جهاز حسب القسم</small></span></label>
   <button class="lbl-eco" onclick="maQPrintN(24)"><span>🌿</span><div><b>الأوفر للورق — 24 بالورقة</b><small>${L.length} ملصق في ${((n)=>n+(n>=3&&n<=10?' أوراق':' ورقة'))(Math.ceil(L.length/24))} فقط</small></div></button>
   <div class="ma-qp four">${[[8,'متوسط'],[6,'أكبر'],[4,'كبير']].map(([n,t])=>`<button onclick="maQPrintN(${n})"><span class="lbl-mini n${n}">${'<i></i>'.repeat(n)}</span><b>${n} بالصفحة</b><small>${t}</small></button>`).join('')}<button onclick="maQCustom()"><span class="lbl-mini nx">${'<i></i>'.repeat(20)}</span><b>عدد آخر</b><small>من 1 إلى 50</small></button></div>
   <div class="ma-qacts3"><button class="${qselMode?'on':''}" onclick="maQMode()"><i>☑️</i>${qselMode?'إنهاء التحديد':'تحديد'}</button><button onclick="maQAllSel()"><i>✅</i>تحديد الكل</button><button onclick="maScan()"><i>📷</i>مسح</button></div></div>`:''}
