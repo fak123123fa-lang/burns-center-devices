@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.06.1400"</script>
+<script>window.APP_VERSION="2026.12.06.1450"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -4147,7 +4147,8 @@ function drawCompact(c,d,col,x,y,lw,lh){const r=Math.min(26,Math.min(lw,lh)*.08)
   yy+=sf*.12;numChips(c,col,d,sf*1.1,cx,yy,tw,true);yy+=sf*1.05+lf*.35;
   c.textAlign='center';c.direction='rtl';c.fillStyle=col;c.font=`800 ${lf}px ${FONT}`;LL.forEach((l,j)=>{c.fillText(j===LL.length-1?fit(c,l,tw):l,cx,yy);yy+=lf*1.12});
   if(snT&&yy<bb+fs*.2){c.fillStyle='#4a5a66';c.font=`700 ${fs*.62}px ${FONT}`;c.direction='ltr';c.fillText(fit(c,'S/N: '+snT,tw),cx,yy-lf*.1);c.direction='rtl'}}
- if(ft){c.fillStyle='#7a5a00';c.textAlign='center';c.direction='rtl';c.font=`800 ${Math.min(fs*.7,ft*.5)}px ${FONT}`;c.fillText(fit(c,'⚠ امسح الباركود للإبلاغ عن عطل • حافظ عليه من التلف والسوائل',lw-fs*.6),x+lw/2,y+lh-ft/2+1)}}
+ if(ft){c.fillStyle='#7a5a00';c.textAlign='center';c.direction='rtl';const NT='⚠ امسح الباركود للإبلاغ عن عطل • حافظ عليه من التلف والسوائل',mw=lw-fs*.5;let nf=Math.min(fs*.66,ft*.46);c.font=`800 ${nf}px ${FONT}`;while(nf>ft*.3&&c.measureText(NT).width>mw){nf-=.5;c.font=`800 ${nf}px ${FONT}`}
+  if(c.measureText(NT).width<=mw)c.fillText(NT,x+lw/2,y+lh-ft/2+1);else{const P=['⚠ امسح الباركود للإبلاغ عن عطل','حافظ عليه من التلف والسوائل'];nf=Math.min(ft*.4,fs*.6);c.font=`800 ${nf}px ${FONT}`;while(nf>10&&P.some(t=>c.measureText(t).width>mw)){nf-=.5;c.font=`800 ${nf}px ${FONT}`}c.fillText(P[0],x+lw/2,y+lh-ft/2-nf*.55);c.fillText(P[1],x+lw/2,y+lh-ft/2+nf*.62)}}}
 /* ملف PDF خفيف من صور JPEG مباشرة (بدون مكتبات) */
 function jpegPdf(jpgs,wpx,hpx){return jpegPdfMixed(jpgs.map(u=>({u,w:wpx,h:hpx})))}
 function jpegPdfMixed(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
