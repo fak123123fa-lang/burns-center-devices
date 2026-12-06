@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.06.1345"</script>
+<script>window.APP_VERSION="2026.12.06.1400"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -4111,6 +4111,13 @@ window.labelsPdf=async function(list,per,opt){opt=opt||{};toast('⏳ جاري ت
 function gridFor(n,AW,AH,G){let best=null;for(let c=1;c<=8;c++){const r=Math.ceil(n/c);if(r>12)continue;const w=(AW-(c-1)*G)/c,h=(AH-(r-1)*G)/r;const tgt=n<=8?1.6:n<=20?1.25:1.0;const waste=(c*r-n)/(c*r);const sc=Math.abs(Math.log((w/h)/tgt))+waste*1.5;if(!best||sc<best[0])best=[sc,c,r]}return [best[1],best[2]]}
 window.lblGrid=n=>gridFor(n,2300,2978,n>12?22:36);
 /* ملصق مختصر للأعداد الكبيرة: باركود + رقم + اسم + قسم + تنبيه قصير */
+/* شارتا الأرقام: رقم البرنامج + الرقم الوزاري */
+function numChips(c,col,d,fs,x0,yy,maxw,center){const A=['برنامج '+(d._seq||'—'),col,'#fff'],B=d._moh?['وزاري '+d._moh,'#e6ebff','#2f43a8']:null;let sf=fs*.78;const pad=()=>sf*.8,gap=()=>sf*.4;
+ const W=()=>{c.font=`900 ${sf}px ${FONT}`;const a=c.measureText(A[0]).width+pad();if(!B)return [a,0];c.font=`800 ${sf}px ${FONT}`;return [a,c.measureText(B[0]).width+pad()]};let [wa,wb]=W();while(sf>fs*.55&&wa+wb+(B?gap():0)>maxw){sf-=fs*.03;[wa,wb]=W()}
+ const tot=wa+wb+(B?gap():0),h=sf*1.25;let rx=center?x0+tot/2:x0;const one=(t,bg,fg,w,wt)=>{c.fillStyle=bg;rr(c,rx-w,yy-h/2,w,h,h*.42);c.fill();c.fillStyle=fg;c.font=`${wt} ${sf}px ${FONT}`;c.textAlign='center';c.direction='rtl';c.fillText(t,rx-w/2,yy+1);rx-=w+gap()};
+ one(A[0],A[1],A[2],wa,900);if(B)one(B[0],B[1],B[2],wb,800);return h}
+/* شعار مميّز وسط الباركود: صليب طبي بلون القسم (الباركود بتصحيح أخطاء Q يتحمّله) */
+function qrBadge(c,col,qx,qy,qa){const s=qa*.2,x=qx+(qa-s)/2,y=qy+(qa-s)/2;c.fillStyle='#fff';rr(c,x-s*.08,y-s*.08,s*1.16,s*1.16,s*.28);c.fill();c.fillStyle=col;rr(c,x,y,s,s,s*.24);c.fill();c.fillStyle='#fff';const t=s*.2,l=s*.62;rr(c,x+(s-t)/2,y+(s-l)/2,t,l,t*.3);c.fill();rr(c,x+(s-l)/2,y+(s-t)/2,l,t,t*.3);c.fill()}
 function drawCompact(c,d,col,x,y,lw,lh){const r=Math.min(26,Math.min(lw,lh)*.08);c.fillStyle='#fff';rr(c,x,y,lw,lh,r);c.fill();c.lineWidth=Math.max(3,Math.min(6,lw/180));c.strokeStyle=col;c.stroke();
  const fs=Math.max(15,Math.min(34,Math.min(lw/13,lh/9))),bh=Math.max(fs*1.7,Math.min(lh*.16,72)),ft=lh>=230?Math.max(fs*1.3,lh*.1):0;
  c.save();rr(c,x,y,lw,lh,r);c.clip();c.fillStyle=col;c.fillRect(x,y,lw,bh);if(ft){c.fillStyle='#fff3cf';c.fillRect(x,y+lh-ft,lw,ft)}c.restore();
@@ -4119,15 +4126,14 @@ function drawCompact(c,d,col,x,y,lw,lh){const r=Math.min(26,Math.min(lw,lh)*.08)
  const tw=lw-sw-fs*1.4;if(tw>fs*4){c.fillStyle='#fff';c.font=`800 ${fs*.78}px ${FONT}`;txt(c,fit(c,'وحدة إدارة الأجهزة الطبية',tw),x+lw-fs*.5,y+bh/2)}
  const by=y+bh+fs*.35,bb=y+lh-ft-fs*.3,ah=bb-by;const wide=lw/ah>1.35;
  const info=[['n',deviceName(d)],['b','تسلسلي '+(d._seq||'—')+'  •  الوزاري '+(d._moh||'—')],['l',LOC(d)],['s',cl(d['سريال نمبر'])?'S/N '+cl(d['سريال نمبر']):'']].filter(v=>v[1]);
- if(wide){const qa=Math.min(ah,lw*.44);qrStyledDraw(c,qrPayloadFor(d),col,x+fs*.4,by+(ah-qa)/2,qa,qa<420);const ix=x+lw-fs*.5,iw=lw-qa-fs*1.4;
+ if(wide){const qa=Math.min(ah,lw*.44);qrStyledDraw(c,qrPayloadFor(d),col,x+fs*.4,by+(ah-qa)/2,qa,qa<420);qrBadge(c,col,x+fs*.4,by+(ah-qa)/2,qa);const ix=x+lw-fs*.5,iw=lw-qa-fs*1.4;
   /* الاسم كامل: حتى 3 أسطر مع تصغير الخط تلقائيًا حتى يظهر بالكامل */
   const nm=String(deviceName(d)||'—');let nf=fs*1.05,NL;for(;nf>=fs*.62;nf-=fs*.04){c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,iw,99);if(NL.length<=3&&NL.every(l=>c.measureText(l).width<=iw))break}
   c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,iw,99);if(NL.length>3){NL=NL.slice(0,3)}
   const locT=LOC(d)||'—',snT=cl(d['سريال نمبر']);c.font=`800 ${fs*.78}px ${FONT}`;const LL=wrapN(c,'📍 '+locT,iw,2);const nH=NL.length*nf*1.16,need=nH+fs*1.25+LL.length*fs*.98+fs*.2+(snT?fs*.95:0);let yy=by+Math.max(nf*.6,(ah-need)/2+nf*.6);
   c.fillStyle='#10202e';c.font=`800 ${nf}px ${FONT}`;NL.forEach(l=>{txt(c,fit(c,l,iw),ix,yy);yy+=nf*1.16});yy+=fs*.12;
   /* شارة التسلسل + الوزاري */
-  c.font=`900 ${fs*.86}px ${FONT}`;const st='تسلسلي '+(d._seq||'—'),bw=c.measureText(st).width+fs*.9,bhh=fs*1.12;c.fillStyle=col;rr(c,ix-bw,yy-bhh/2,bw,bhh,bhh*.42);c.fill();c.fillStyle='#fff';c.textAlign='center';c.direction='rtl';c.fillText(st,ix-bw/2,yy+1);
-  if(d._moh){c.font=`700 ${fs*.64}px ${FONT}`;const mt='الوزاري '+d._moh;if(c.measureText(mt).width<iw-bw-fs*.5){c.fillStyle='#2f43a8';txt(c,mt,ix-bw-fs*.3,yy)}}yy+=fs*1.2;
+  numChips(c,col,d,fs*1.1,ix,yy,iw,false);yy+=fs*1.2;
   /* المكان كاملًا */
   c.font=`800 ${fs*.78}px ${FONT}`;c.fillStyle=col;LL.forEach((l,j)=>{txt(c,j===LL.length-1?fit(c,l,iw):l,ix,yy);yy+=fs*.98});yy+=fs*.12;
   if(snT&&yy<bb){c.fillStyle='#5b6b78';c.font=`600 ${fs*.64}px ${FONT}`;txt(c,fit(c,'S/N '+snT,iw),ix,yy)}}
@@ -4135,11 +4141,12 @@ function drawCompact(c,d,col,x,y,lw,lh){const r=Math.min(26,Math.min(lw,lh)*.08)
   const tw=lw-fs*.7,cx=x+lw/2;const nm=String(deviceName(d)||'—'),locT=LOC(d)||'—';
   let nf=fs*.95,NL;for(;nf>=fs*.66;nf-=fs*.03){c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,tw,99);if(NL.length<=2&&NL.every(l=>c.measureText(l).width<=tw))break}c.font=`800 ${nf}px ${FONT}`;NL=wrapN(c,nm,tw,99).slice(0,2);
   let lf=fs*.82;c.font=`800 ${lf}px ${FONT}`;let LL=wrapN(c,'📍 '+locT,tw,99);while(lf>fs*.62&&(LL.length>2||LL.some(l=>c.measureText(l).width>tw))){lf-=fs*.03;c.font=`800 ${lf}px ${FONT}`;LL=wrapN(c,'📍 '+locT,tw,99)}LL=LL.slice(0,2);
-  const sf=fs*.86,txtH=NL.length*nf*1.14+sf*1.35+LL.length*lf*1.12+fs*.25;
-  const qa=Math.max(fs*4,Math.min(lw-fs*.8,ah-txtH-fs*.2));const qx=x+(lw-qa)/2;qrStyledDraw(c,qrPayloadFor(d),col,qx,by,qa,qa<420);let yy=by+qa+fs*.2+nf*.62;
+  const sf=fs*.86,snT=cl(d['سريال نمبر']),txtH=NL.length*nf*1.14+sf*1.35+LL.length*lf*1.12+(snT?fs*.8:0)+fs*.25;
+  const qa=Math.max(fs*4,Math.min(lw-fs*.8,ah-txtH-fs*.2));const qx=x+(lw-qa)/2;qrStyledDraw(c,qrPayloadFor(d),col,qx,by,qa,qa<420);qrBadge(c,col,qx,by,qa);let yy=by+qa+fs*.2+nf*.62;
   c.textAlign='center';c.direction='rtl';c.fillStyle='#10202e';c.font=`800 ${nf}px ${FONT}`;NL.forEach(l=>{c.direction=isLat(l)?'ltr':'rtl';c.fillText(fit(c,l,tw),cx,yy);yy+=nf*1.14});c.direction='rtl';
-  yy+=sf*.12;c.font=`900 ${sf}px ${FONT}`;const st='تسلسلي '+(d._seq||'—'),bw=c.measureText(st).width+sf*.9,bhh=sf*1.15;c.fillStyle=col;rr(c,cx-bw/2,yy-bhh/2,bw,bhh,bhh*.42);c.fill();c.fillStyle='#fff';c.fillText(st,cx,yy+1);yy+=sf*1.05+lf*.35;
-  c.fillStyle=col;c.font=`800 ${lf}px ${FONT}`;LL.forEach((l,j)=>{c.fillText(j===LL.length-1?fit(c,l,tw):l,cx,yy);yy+=lf*1.12})}
+  yy+=sf*.12;numChips(c,col,d,sf*1.1,cx,yy,tw,true);yy+=sf*1.05+lf*.35;
+  c.textAlign='center';c.direction='rtl';c.fillStyle=col;c.font=`800 ${lf}px ${FONT}`;LL.forEach((l,j)=>{c.fillText(j===LL.length-1?fit(c,l,tw):l,cx,yy);yy+=lf*1.12});
+  if(snT&&yy<bb+fs*.2){c.fillStyle='#4a5a66';c.font=`700 ${fs*.62}px ${FONT}`;c.direction='ltr';c.fillText(fit(c,'S/N: '+snT,tw),cx,yy-lf*.1);c.direction='rtl'}}
  if(ft){c.fillStyle='#7a5a00';c.textAlign='center';c.direction='rtl';c.font=`800 ${Math.min(fs*.7,ft*.5)}px ${FONT}`;c.fillText(fit(c,'⚠ امسح الباركود للإبلاغ عن عطل • حافظ عليه من التلف والسوائل',lw-fs*.6),x+lw/2,y+lh-ft/2+1)}}
 /* ملف PDF خفيف من صور JPEG مباشرة (بدون مكتبات) */
 function jpegPdf(jpgs,wpx,hpx){return jpegPdfMixed(jpgs.map(u=>({u,w:wpx,h:hpx})))}
