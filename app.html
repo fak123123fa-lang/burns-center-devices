@@ -5236,7 +5236,7 @@ window.tourFilter=k=>{FILTER=k;tourShow()};
 /* ---------- تأشير جهاز + الحالة ---------- */
 window.tourMark=function(u,fromScan){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d)return;vib();
  const other=!inTour(t,d);const F=(t.found||{})[u]||{};const C=F.chk||{};let ph='';try{ph=window.PH?PH.thumb(d):''}catch(e){}
- const CK=['الهيكل الخارجي سليم','الكيبل والقابس سليمان','يعمل بشكل طبيعي','الشاشة والإنذارات','الملحقات كاملة','نظيف','ملصق الباركود موجود','السلامة الكهربائية'];
+ const CK=['الهيكل الخارجي سليم','الكيبل والقابس سليم','يعمل بشكل طبيعي','الشاشة والإنذارات','الملحقات كاملة','نظيف','ملصق الباركود موجود','السلامة الكهربائية'];
  modal('✅ '+NM(d),`<div class="tr-top">${ph?`<img src="${ph}" class="tr-ph">`:'<div class="tr-ph none">📷</div>'}<div class="tr-dev">
  <div><small>رقم البرنامج</small><b>${E(d._seq)}</b></div><div><small>الوزاري</small><b>${E(d._moh||'—')}</b></div><div><small>S/N</small><b>${E(SN(d)||'—')}</b></div><div><small>المكان المسجّل</small><b>${E(LOC(d))}</b></div></div></div>
  <div class="tr-tools"><button onclick="tourPhoto2('${u}')">📷 صورة</button><button onclick="tourEdit('${u}')">✏️ تعديل</button>${window.maMaint?`<button onclick="closeModal();setTimeout(()=>maMaint('${u}'),200)">🔧 صيانة</button>`:''}</div>
