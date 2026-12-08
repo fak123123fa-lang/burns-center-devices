@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.08.1900"</script>
+<script>window.APP_VERSION="2026.12.08.1915"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1316,6 +1316,11 @@ html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.seco
 .tr-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.tr-sum div{background:#f0fbf7;border-radius:14px;padding:10px 4px;text-align:center}.tr-sum div.bad{background:#fdecea}.tr-sum b{display:block;font-size:22px;color:#0b4f57}.tr-sum .bad b{color:#b3261e}.tr-sum small{font-size:12px;color:#4b6670}.tr-h{margin:12px 0 6px}
 .ma-snap.tour{background:linear-gradient(135deg,#2f43a8,#5b7bf0);box-shadow:0 6px 18px #2f43a840}
 @media(max-width:480px){.tr-form{grid-template-columns:1fr}}
+.mt-p{color:#4b6670;font-size:14px;line-height:1.8;margin:0 0 10px}.mt-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.mt-chips button{flex:1;min-width:70px;border:1px solid #dbe6ea;background:#fff;border-radius:99px;padding:8px 6px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.mt-chips button.on{background:#0b4f57;color:#fff;border-color:#0b4f57}
+.mt-row{display:flex;gap:8px;margin-bottom:8px}.mt-row label{flex:1;display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:13px}.mt-row input,.mt-row select{font:inherit;border:1px solid #cfd9e0;border-radius:12px;padding:9px 10px;width:100%;box-sizing:border-box;background:#fff}
+.mt-tg{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin:4px 0 10px}.mt-tg input{width:20px;height:20px;accent-color:#19B39C}
+.mt-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.mt-sum div{background:#f0fbf7;border-radius:14px;padding:10px 4px;text-align:center}.mt-sum b{display:block;font-size:22px;color:#0b4f57}.mt-sum small{font-size:12px;color:#4b6670}
+.mt-prev{display:flex;flex-direction:column;gap:6px}.mt-prev div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#fff;border:1px solid #e3ebee;border-radius:12px;padding:8px 10px}.mt-prev em{font-style:normal;width:24px;height:24px;border-radius:50%;background:#19B39C;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}.mt-prev b{font-size:14px}.mt-prev small{width:100%;color:#5b6f82;font-size:12px}.mt-more{color:#5b6f82;text-align:center}.mt-empty{text-align:center;padding:16px;background:#f4f7f9;border-radius:14px;color:#5b6f82}
 </style>
 </head><body>
 <div id="splash"><div class="pulse"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
@@ -4559,7 +4564,7 @@ function renderHome2(){if(!(db.devices||[]).length){$('maBody').innerHTML=`<div 
  <div class="ma-hero-s">${[['ok','صالح',c.ok,'صالح'],['bad','عاطل',c.bad,'عاطل'],['warn','صيانة',c.warn,'قيد الصيانة']].map(([k,l,n,f])=>`<button onclick="maGoSt('${f}')"><b data-n="${n}">${n}</b><span><i class="${k}"></i>${l}</span></button>`).join('')}</div></section>
  <button class="ma-snap tour" onclick="tourStart()"><i>🚶</i><span><b>جولة الأجهزة${(window.db&&(db.tours||[]).some(t=>!t.end))?' — مفتوحة ▶':''}</b><small>امشِ على القسم، امسح الملصقات، وصحّح كل شيء بمكانه</small></span></button>
  <section class="ma-tiles"><div class="ma-tiles-h"><b>العمل اليومي</b><small>أهم ما تحتاجه</small></div><div class="ma-tgrid">${[['🏥','الأجهزة',"maView2('list')",'#0f8a7e','#14b8a6'],['🚨','بلاغ عطل','maFault()','#b3261e','#ef6352'],['🔧','صيانة','maMaint()','#0b7a70','#2fc0b0'],['📢','البلاغات والصيانة',"maTab('work')",'#c62828','#ff7043',(F.length+P.length)||''],
- ['📷','مسح باركود','maScan()','#37474f','#78909c'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)','#b4235f','#ec5f95'],['📑','التقارير والجرد','reportsHub()','#0b6f8a','#2bb3d6'],['🗓️','الجرد السنوي','paperInv()','#00695c','#26a69a']].map(([i,t,f,a,b,n])=>`<button onclick="${f}" style="--a:${a};--b:${b}"><i>${i}</i><span>${t}</span>${n?`<em class="ma-tn">${n}</em>`:''}</button>`).join('')}</div></section>
+ ['📷','مسح باركود','maScan()','#37474f','#78909c'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)','#b4235f','#ec5f95'],['📑','التقارير والجرد','reportsHub()','#0b6f8a','#2bb3d6'],['📄','أوامر الصيانة','mtOrders()','#00695c','#26a69a',(db.maintenance||[]).length||'']].map(([i,t,f,a,b,n])=>`<button onclick="${f}" style="--a:${a};--b:${b}"><i>${i}</i><span>${t}</span>${n?`<em class="ma-tn">${n}</em>`:''}</button>`).join('')}</div></section>
  <section class="ma-tiles ma-arch"><div class="ma-tiles-h"><b>🗂️ الأرشيف والكتب</b><small onclick="docOpen('')">عرض الكل ‹</small></div>
  <button class="ma-snap" onclick="docOpen('');setTimeout(docQuick,250)"><i>📸</i><span><b>أرشفة مباشرة</b><small>صوّر كتابًا أو ارفع ملفًا الآن مع كتابة</small></span></button>
  <div class="ma-tgrid">${(window.DOCS?DOCS.cats.filter(c=>c.k!=='quick'):[]).map(c=>`<button onclick="docOpen('${c.k}')" style="--a:${c.c};--b:${c.c}cc"><i>${c.i}</i><span>${E(c.t.replace('الكتب الإدارية المرفوعة بخصوص الأجهزة','الكتب الإدارية').replace('كتب البرنامج الوزاري (هرمس)','كتب هرمس').replace('المركز سعة 50 سرير وأقل','المركز 50 سرير'))}</span>${DOCS.count(c.k)?`<em class="ma-tn">${DOCS.count(c.k)}</em>`:''}</button>`).join('')}<button onclick="docOpen('')" style="--a:#455a64;--b:#78909c"><i>🗂️</i><span>كل الأرشيف</span></button></div></section>
@@ -4796,7 +4801,7 @@ window.maWork=k=>{vib();workSeg=k;renderWork()};
 /* ---------------- المزيد ---------------- */
 function renderMore(){let pend=0;try{pend=window.MORE?MORE.pending().length:0}catch(e){}
  const G=(t,rows)=>`<h4 class="ma-h4">${t}</h4><div class="ma-menu">${rows.map(([i,l,f,x])=>`<button onclick="${f}"><i>${i}</i><span>${l}</span>${x?`<em>${x}</em>`:''}<b>‹</b></button>`).join('')}</div>`;
- $('maBody').innerHTML=G('التقارير والجرد',[['📑','مركز التقارير','reportsHub()'],['🗓️','الجرد السنوي الورقي','paperInv()'],['📋','جرد سنوي من البيانات','annualInv()'],['📊','الجرد العام — Excel',"maInv()"],['🖨️','الجرد العام — PDF',"XP.run('devices','pdf',{})"],['🗓️','تقرير الشهر','openMonthly()'],['⭐','تقييم الأجهزة','evalView()'],['🛡️','الضمانات','rpWarr()']])+
+ $('maBody').innerHTML=G('التقارير والجرد',[['📄','أوامر الصيانة (جدول)','mtOrders()',(db.maintenance||[]).length||''],['📑','مركز التقارير','reportsHub()'],['🗓️','الجرد السنوي الورقي','paperInv()'],['📋','جرد سنوي من البيانات','annualInv()'],['📊','الجرد العام — Excel',"maInv()"],['🖨️','الجرد العام — PDF',"XP.run('devices','pdf',{})"],['🗓️','تقرير الشهر','openMonthly()'],['⭐','تقييم الأجهزة','evalView()'],['🛡️','الضمانات','rpWarr()']])+
  G('الباركود والصور',[['🚶','جولة الأجهزة','tourStart()'],['🚪','ملصقات أبواب الأقسام','tourSigns()'],['🏷️','طباعة ملصقات الباركود','printLabelsFor(db.devices)'],['🔳','قسم الباركود',"maView2('qr')"],['📸','صور الأجهزة',"maTour()",(()=>{const S=PH.stats();return (S.own+S.type)+'/'+S.total})()],['↗','مشاركة كل الأجهزة','maShareAll()']])+
  G('الوزارة',[['📌','بانتظار النقل للوزاري',"maFull('mohq')",pend||''],['🏛️','البرنامج الوزاري (مطابقة Excel)',"maFull('moh')"],['📝','الكتب الرسمية',"maFull('letters')"],['⚡','السلامة والمعايرة',"maFull('safety')"],['♻️','خطة الإحلال',"maFull('lifecycle')"],['🏢','الشركات والوكلاء',"maFull('vendors')"]])+
  G('البيانات',[['☁️','الحفظ الأونلاين','openCloud()'],['📥','تحديث الأجهزة من Excel','xlsUpdate()'],['📤','حفظ نسخة من بياناتي','maExport()'],['💾','نسخة مع الصور','exportWithPhotos()'],['📂','استيراد نسخة (JSON)','maImport()']])+
@@ -5302,6 +5307,52 @@ function fromHash(){const m=location.hash.match(/#tour=([^&]+)/);if(!m)return;co
  const go=()=>{if(!(db.devices||[]).length)return setTimeout(go,800);try{tourStart(dept)}catch(e){}};setTimeout(go,1200)}
 window.addEventListener('hashchange',fromHash);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fromHash);else fromHash();
+})();
+
+</script>
+<script>
+/* ===== 📄 أوامر الصيانة: جدول متسلسل لكل صيانة أُنجزت (التاريخ فقط) ===== */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=v=>String(v??'').trim();
+const T=(m,b)=>{try{toast(m,b)}catch(e){}};
+const dOnly=v=>{const s=cl(v);const m=s.match(/\d{4}-\d{2}-\d{2}/);if(m)return m[0];const t=Date.parse(s);return isNaN(t)?s.split(/[ T]/)[0]:new Date(t).toISOString().slice(0,10)};
+const devOf=m=>(db.devices||[]).find(d=>d._uid===m.deviceId)||(db.devices||[]).find(d=>cl(d['أسم الجهاز'])===cl(m.deviceName))||{};
+const ymd=d=>d.toISOString().slice(0,10);
+let P='year',FROM='',TO='',DEVF='',DONE=false;
+function range(){const n=new Date(),y=n.getFullYear(),mo=n.getMonth();
+ if(P==='month')return [ymd(new Date(Date.UTC(y,mo,1))),ymd(new Date(Date.UTC(y,mo+1,0)))];
+ if(P==='year')return [y+'-01-01',y+'-12-31'];
+ if(P==='custom')return [FROM||'0000-01-01',TO||'9999-12-31'];return ['0000-01-01','9999-12-31']}
+function list(){const [a,b]=range();return (db.maintenance||[]).filter(m=>{const d=dOnly(m.date);return d>=a&&d<=b&&(!DEVF||m.deviceId===DEVF)&&(!DONE||/مكتمل|مغلق|منجز/.test(cl(m.status)))})
+ .map(m=>({m,d:devOf(m)})).sort((x,y)=>(+x.d._seq||9999)-(+y.d._seq||9999)||dOnly(x.m.date).localeCompare(dOnly(y.m.date))||cl(x.m.number).localeCompare(cl(y.m.number)))}
+const pLabel=()=>{const [a,b]=range();return P==='all'?'كل الفترات':P==='month'?'الشهر الحالي ('+a.slice(0,7)+')':P==='year'?'سنة '+a.slice(0,4):('من '+(FROM||'البداية')+' إلى '+(TO||'الآن'))};
+window.mtOrders=function(){const L=list();const nDev=new Set(L.map(x=>x.m.deviceId)).size;
+ const devs=[...new Map((db.maintenance||[]).map(m=>[m.deviceId,devOf(m)])).entries()].filter(([u,d])=>u);
+ modal('📄 أوامر الصيانة',`<p class="mt-p">جدول متسلسل لكل صيانة أُنجزت: الجهاز وكل تفاصيله، تاريخ الصيانة (بدون وقت)، والإجراءات المتخذة.</p>
+ <div class="mt-chips">${[['month','هذا الشهر'],['year','هذه السنة'],['all','الكل'],['custom','فترة محددة']].map(([k,l])=>`<button class="${P===k?'on':''}" onclick="mtSet('p','${k}')">${l}</button>`).join('')}</div>
+ ${P==='custom'?`<div class="mt-row"><label>من<input type="date" value="${FROM}" onchange="mtSet('from',this.value)"></label><label>إلى<input type="date" value="${TO}" onchange="mtSet('to',this.value)"></label></div>`:''}
+ <div class="mt-row"><label class="full">الجهاز<select onchange="mtSet('dev',this.value)"><option value="">كل الأجهزة</option>${devs.map(([u,d])=>`<option value="${E(u)}" ${DEVF===u?'selected':''}>${E((d._seq?d._seq+' — ':'')+(cl(d['أسم الجهاز'])||'جهاز'))}</option>`).join('')}</select></label></div>
+ <label class="mt-tg"><input type="checkbox" ${DONE?'checked':''} onchange="mtSet('done',this.checked)"> المكتملة فقط</label>
+ <div class="mt-sum"><div><b>${L.length}</b><small>أمر صيانة</small></div><div><b>${nDev}</b><small>جهاز</small></div><div><b>${L.filter(x=>/مكتمل|مغلق|منجز/.test(cl(x.m.status))).length}</b><small>مكتمل</small></div></div>
+ ${L.length?`<div class="mt-prev">${L.slice(0,4).map((x,i)=>`<div><em>${i+1}</em><b>${E(cl(x.d['أسم الجهاز'])||x.m.deviceName||'')}</b><small>${E(dOnly(x.m.date))} • ${E(x.m.type||'')} • ${E((x.m.work||x.m.fault||'').slice(0,60))}</small></div>`).join('')}${L.length>4?`<small class="mt-more">+ ${L.length-4} أخرى…</small>`:''}</div>`:'<div class="mt-empty">لا توجد صيانات في هذه الفترة.</div>'}`,
+ `<button class="btn secondary" onclick="closeModal()">إغلاق</button>${L.length?`<button class="btn secondary" onclick="mtExport('xlsx')">📊 Excel</button><button class="btn secondary" onclick="mtExport('docx')">📝 Word</button><button class="btn" onclick="mtExport('pdf')">📄 PDF</button>`:''}`)};
+window.mtSet=function(k,v){if(k==='p')P=v;if(k==='from')FROM=v;if(k==='to')TO=v;if(k==='dev')DEVF=v;if(k==='done')DONE=!!v;mtOrders()};
+window.mtExport=function(fmt){const L=list();if(!L.length)return T('لا توجد صيانات',true);const B=(window.getBranding&&getBranding())||{};
+ const title='سجل أوامر الصيانة — '+pLabel();const fname=('أوامر_الصيانة_'+pLabel()).replace(/[\s\/()]+/g,'_');
+ const R=L.map((x,i)=>{const m=x.m,d=x.d;return [i+1,cl(m.number),dOnly(m.date),cl(d['أسم الجهاز'])||cl(m.deviceName),cl(d._seq),cl(d._moh),cl(d['الشركه المصنعة']),cl(d['الموديــل']),cl(d['سريال نمبر']),cl(d['مكان تنصيب الجهاز'])||cl(m.location),cl(m.type),cl(m.fault),cl(m.work),cl(m.result),cl(m.status),cl(m.technician)]});
+ const H=[['ت',5,1],['رقم الأمر',9,1],['تاريخ الصيانة',10,1],['اسم الجهاز',22],['رقم البرنامج',7,1],['الوزاري',7,1],['الشركة',12],['الموديل',11],['الرقم التسلسلي',14],['القسم',14],['نوع الصيانة',9,1],['العطل',18],['إجراءات الصيانة',30],['النتيجة',12,1,1],['الحالة',9,1,1],['المنفذ',14]];
+ const nDev=new Set(L.map(x=>x.m.deviceId)).size;const done=L.filter(x=>/مكتمل|مغلق|منجز/.test(cl(x.m.status))).length;
+ const summary=[['الفترة',pLabel()],['عدد أوامر الصيانة',L.length],['عدد الأجهزة',nDev],['مكتمل',done],['قيد العمل',L.length-done]];
+ if(fmt==='xlsx'){try{XP.xlsx([{name:'أوامر الصيانة',title,subtitle:(B.center||'المركز التخصصي للحروق')+' — وحدة إدارة الأجهزة الطبية',columns:H.map(c=>({h:c[0],w:c[1]+4,center:!!c[2],tone:!!c[3],num:c[0]==='ت'})),rows:R},{name:'الملخص',title:'الملخص',columns:[{h:'البند',w:30},{h:'القيمة',w:24,center:1}],rows:summary}],fname);}catch(e){console.warn(e);T('تعذّر إنشاء Excel',true)}return}
+ const PC=[0,1,2,3,4,8,9,10,12,13,15];/* أعمدة جدول PDF/Word */
+ const doc={title,metaLines:[],summary,
+  tableTitle:'جدول أوامر الصيانة',columns:PC.map(i=>({h:H[i][0],w:H[i][1],center:!!H[i][2],tone:!!H[i][3]})),rows:R.map(r=>PC.map(i=>r[i])),
+  signTitle:'التواقيع',signatures:[{role:'منفذ الصيانة'},{role:'مسؤول وحدة إدارة الأجهزة الطبية'},{role:'مدير المركز'}],
+  details:L.map((x,i)=>{const m=x.m,d=x.d;return {title:`${i+1}. أمر صيانة ${cl(m.number)} — ${cl(d['أسم الجهاز'])||cl(m.deviceName)} — ${dOnly(m.date)}`,pairs:[['رقم الأمر',cl(m.number)||'—'],['تاريخ الصيانة',dOnly(m.date)||'—'],['اسم الجهاز',cl(d['أسم الجهاز'])||cl(m.deviceName)||'—'],['رقم البرنامج',cl(d._seq)||'—'],['التسلسل الوزاري',cl(d._moh)||'—'],['الرمز',cl(d['الترميز'])||'—'],['الشركة المصنعة',cl(d['الشركه المصنعة'])||'—'],['الموديل',cl(d['الموديــل'])||'—'],['الرقم التسلسلي',cl(d['سريال نمبر'])||'—'],['بلد المنشأ',cl(d['بلد المنشاء'])||'—'],['القسم / المكان',cl(d['مكان تنصيب الجهاز'])||cl(m.location)||'—'],['تاريخ التنصيب',dOnly(d['تأريخ التنصيب'])||'—'],['نوع الصيانة',cl(m.type)||'—'],['المنفذ',cl(m.technician)||'—'],['العطل',cl(m.fault)||'—'],['إجراءات الصيانة',cl(m.work)||'—'],['النتيجة',cl(m.result)||'—'],['الحالة',cl(m.status)||'—']]}})};
+ try{XP.__ctx={html:()=>XP.pdfHtml(doc),doc,title};if(fmt==='docx')XP.docx(doc,fname);else XP.pdf(doc)}catch(e){console.warn(e);T('تعذّر إنشاء الملف',true)}};
 })();
 
 </script>
