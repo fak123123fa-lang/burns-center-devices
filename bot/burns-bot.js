@@ -457,13 +457,38 @@ async function card(url) {
   return new Response(JSON.stringify({ ok: true, d: o }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
 }
 
+
+/* ---------------- 🔔 إشعار بكل إضافة (من مُطلق قاعدة البيانات) ---------------- */
+const CATN = { beds50: "🏥 المركز سعة 50 سرير وأقل", hermes: "🏛️ كتب البرنامج الوزاري (هرمس)", purchase: "🛒 كتب طلبات الشراء", need: "📈 طلبات رفع الاحتياج", admin: "📨 الكتب الإدارية", quick: "📸 الأرشفة المباشرة" };
+function actMsg(a) {
+  const p = a.payload || {}, d0 = (s) => cl(s).match(/\d{4}-\d{2}-\d{2}/)?.[0] || cl(s);
+  if (a.kind === "device") return { t: `➕ <b>جهاز جديد أُضيف</b>\n📟 <b>${H(p._seq)}. ${H(dname(p))}</b>\n🏭 ${H(cl(p["الشركه المصنعة"]) || "—")} — ${H(cl(p["الموديــل"]) || "—")}\n🔢 S/N: ${H(cl(p["سريال نمبر"]) || "—")}\n📍 ${H(loc(p))}${cl(p["الحالة"]) ? "\n🔘 " + H(cl(p["الحالة"])) : ""}${cl(p["الملاحظات"]) ? "\n📝 " + H(cl(p["الملاحظات"]).slice(0, 200)) : ""}`, kb: p._uid ? [[B("📋 بطاقة الجهاز", "dev:" + p._uid)]] : null };
+  if (a.kind === "maint") return { t: `🔧 <b>صيانة جديدة ${H(p.number || "")}</b>\n📅 ${H(d0(p.date))}\n📟 ${H(p.deviceName || "")}${p.location ? " — 📍 " + H(p.location) : ""}${cl(p.fault) ? "\n🚨 العطل: " + H(cl(p.fault).slice(0, 200)) : ""}\n🛠️ ${H(cl(p.work) || "—").slice(0, 400)}\n✅ ${H(cl(p.result) || cl(p.status) || "")}${cl(p.technician) ? " • 👷 " + H(cl(p.technician)) : ""}`, kb: p.deviceId ? [[B("📋 بطاقة الجهاز", "dev:" + p.deviceId)]] : null };
+  if (a.kind === "fault") return { t: `🚨 <b>بلاغ عطل جديد ${H(p.number || "")}</b>\n📅 ${H(d0(p.date))}\n📟 ${H(p.deviceName || "")}${p.location ? " — 📍 " + H(p.location) : ""}\n📝 ${H(cl(p.description).slice(0, 400))}`, kb: p.deviceId ? [[B("📋 بطاقة الجهاز", "dev:" + p.deviceId)]] : null };
+  if (a.kind === "doc") return { t: `🗂️ <b>أُرشف كتاب جديد</b>\n${H(CATN[p.cat] || "الأرشيف")}\n📄 <b>${H(p.title || "")}</b>${p.no ? "\n🔢 العدد: " + H(p.no) : ""}${p.date ? "\n📅 " + H(p.date) : ""}${p.org ? "\n🏢 " + H(p.org) : ""}${p.nf ? "\n📎 " + H(p.nf) + " مرفق" : ""}${cl(p.text) ? "\n✍️ " + H(cl(p.text).slice(0, 300)) : ""}` };
+  if (a.kind === "tour") return { t: `🚶 <b>انتهت جولة ${H(p.dept === "*" ? "كل الأقسام" : p.dept)}</b>\n✓ فُحص ${H(p.nfound)} من ${H(p.total ?? "—")}\n❓ لم يُجد: ${H((p.missing || []).length)}\n➕ جديد: ${H((p.added || []).length)} • 🔀 منقول: ${H((p.moved || []).length)} • ✏️ مصحّح: ${H((p.fixed || []).length)}` };
+  if (a.kind === "bulk") return { t: `➕ <b>أُضيف ${H(p.n)} جهاز دفعة واحدة</b> (استيراد/مزامنة)` };
+  return null;
+}
+async function activity(req) {
+  const b = await req.json().catch(() => ({}));
+  const s = await rest("org_secrets?k=eq.burns_act&select=v"); if (!s || !s[0] || b.secret !== s[0].v) return J({ error: "forbidden" }, 403);
+  const rows = await rest("burns_activity?sent=eq.false&order=id&limit=40&select=*"); if (!rows || !rows.length) return J({ ok: true, n: 0 });
+  await rest(`burns_activity?id=in.(${rows.map((r) => r.id).join(",")})`, { method: "PATCH", prefer: "return=minimal", body: { sent: true } });
+  const chats = await owners(); let n = 0;
+  for (const a of rows) { const m = actMsg(a); if (!m) continue; const text = `🏥 <b>${H(CENTER)}</b>\n━━━━━━━━━━━━\n` + m.t;
+    for (const chat of chats) { try { await tg("sendMessage", { chat_id: chat, text: text.slice(0, 4000), parse_mode: "HTML", disable_web_page_preview: true, reply_markup: m.kb ? { inline_keyboard: m.kb } : undefined }); n++; } catch (e) { console.error(e); } } }
+  return J({ ok: true, n });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const url = new URL(req.url), action = url.searchParams.get("action");
   try {
     if (action === "report") return await report(req);
     if (action === "card") return await card(url);
-    if (action === "signup") return await signup(req);
+    if (action === "activity") return await activity(req);
+    if (action === "signup") { if (!(await ownerOf(req))) return J({ error: "signup_disabled" }, 403); return await signup(req); }
     if (action === "cron-backup" || action === "cron-daily") { const c = await cfg(true); if (!c.secret || req.headers.get("x-cron-key") !== c.secret) return J({ error: "forbidden" }, 403);
       if (action === "cron-daily") return J(await daily());
       const S0 = await loadState(); if (S0 && S0.data && S0.data.autopilot && S0.data.autopilot.backup === false) return J({ skipped: true });

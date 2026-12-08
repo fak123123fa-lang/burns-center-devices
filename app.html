@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.08.1940"</script>
+<script>window.APP_VERSION="2026.12.08.2000"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1326,6 +1326,11 @@ html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.seco
 .mx-micw{position:relative}.mx-micw textarea{padding-left:52px!important}.mx-mic{position:absolute;left:8px;top:8px;width:38px;height:38px;border-radius:50%;border:0;background:#e3f6f2;font-size:19px;cursor:pointer}.mx-mic.on{background:#e53935;color:#fff;animation:mxp 1s infinite}@keyframes mxp{50%{box-shadow:0 0 0 8px #e5393533}}
 .mx-done{text-align:center;padding:6px 4px 2px}.mx-ok{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#19B39C;color:#fff;font-size:34px;font-weight:900;display:grid;place-items:center}.mx-done h3{margin:4px 0}.mx-done p{color:#5b6f82;margin:0 0 14px}.mx-done button{display:block;width:100%;margin-top:8px}.mx-wa{border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;background:#25d366;color:#fff;cursor:pointer}.mx-close{border:1px solid #dbe6ea;background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
 .ma-ev[data-mid]{cursor:pointer}.ma-ev[data-mid]::after{content:"📝";margin-inline-start:auto;opacity:.6}.mt-prev div[onclick]{cursor:pointer}
+.tr-top{display:flex;gap:10px;align-items:stretch}.tr-ph{width:84px;min-width:84px;height:auto;max-height:110px;object-fit:cover;border-radius:12px;background:#f1f5f7}.tr-ph.none{display:grid;place-items:center;font-size:28px;color:#9ab}.tr-top .tr-dev{flex:1}
+.tr-tools{display:flex;gap:6px;margin-top:8px}.tr-tools button{flex:1;border:1px solid #cfe2de;background:#f4fbf9;border-radius:12px;padding:10px 4px;font:inherit;font-weight:800;font-size:13.5px;color:#0b6b60;cursor:pointer}
+.tr-chkl{margin-top:10px;border:1px solid #dbe6ea;border-radius:14px;padding:8px 10px;background:#fbfdfd}.tr-chkl summary{font-weight:800;cursor:pointer;display:flex;justify-content:space-between}.tr-chkl summary em{font-style:normal;font-size:12px;color:#5b6f82}
+.tr-ck{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.tr-ck button{display:flex;align-items:center;gap:6px;text-align:right;border:1px solid #dbe6ea;background:#fff;border-radius:10px;padding:8px;font:inherit;font-size:12.5px;cursor:pointer}.tr-ck i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#eef2f4;font-weight:900;flex:none}.tr-ck .ok{border-color:#19B39C;background:#effbf8}.tr-ck .ok i{background:#19B39C;color:#fff}.tr-ck .no{border-color:#e57373;background:#fdecea}.tr-ck .no i{background:#c0392b;color:#fff}
+.tr-chkl textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid #cfd9e0;border-radius:10px;padding:8px}
 </style>
 </head><body>
 <div id="splash"><div class="pulse"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
@@ -2615,19 +2620,20 @@ window.openScanner=function(cb,title){scanCb=cb||(d=>{closeScanner();viewDevice(
  `<button class="btn secondary" onclick="closeScanner()">إغلاق</button>`);
  const mb=$('modalback');mb.dataset.scan='1';startCam()};
 /* آيفون/سفاري: قارئ QR بلغة JavaScript (jsQR) يُحمَّل عند الحاجة */
+setTimeout(()=>{try{if(!('BarcodeDetector' in window))(window.requestIdleCallback||setTimeout)(()=>loadJsQR().catch(()=>{}))}catch(e){}},4000);
 function loadJsQR(){if(window.jsQR)return Promise.resolve();return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';sc.onload=()=>window.jsQR?res():rej();sc.onerror=rej;document.head.appendChild(sc)})}
 async function startCamJS(msg){msg.textContent='⏳ تجهيز قارئ الباركود…';
  try{await loadJsQR()}catch(e){msg.innerHTML='⚠️ تعذّر تحميل قارئ الباركود (تحتاج إنترنت أول مرة).<br>بديل: امسح الملصق بكاميرا الهاتف العادية، أو اكتب رقم الجهاز في الخانة.';return}
  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});const v=$('scanVideo');v.srcObject=scanStream;v.setAttribute('playsinline','');await v.play();msg.textContent='وجّه الكاميرا نحو ملصق الباركود…';
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-  scanTimer=setInterval(()=>{try{if(!v.videoWidth)return;const W=Math.min(720,v.videoWidth),H=Math.round(v.videoHeight*W/v.videoWidth);cv.width=W;cv.height=H;cx.drawImage(v,0,0,W,H);const r=jsQR(cx.getImageData(0,0,W,H).data,W,H,{inversionAttempts:'dontInvert'});
-   if(r&&r.data){const raw=r.data;if(raw===lastHit)return;lastHit=raw;setTimeout(()=>lastHit='',2500);const d=findFromCode(raw);if(d){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scanCb(d)}else msg.textContent='⚠️ رمز غير معروف — ليس من ملصقات هذا البرنامج'}}catch(e){}},300)}
+  scanTimer=setInterval(()=>{try{if(!v.videoWidth)return;const sz=Math.round(Math.min(v.videoWidth,v.videoHeight)*.72),sx=(v.videoWidth-sz)/2,sy=(v.videoHeight-sz)/2,W=Math.min(480,sz),H=W;cv.width=W;cv.height=H;cx.drawImage(v,sx,sy,sz,sz,0,0,W,H);const r=jsQR(cx.getImageData(0,0,W,H).data,W,H,{inversionAttempts:'dontInvert'});
+   if(r&&r.data){const raw=r.data;if(raw===lastHit)return;lastHit=raw;setTimeout(()=>lastHit='',2500);const d=findFromCode(raw);if(d){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scanCb(d)}else msg.textContent='⚠️ رمز غير معروف — ليس من ملصقات هذا البرنامج'}}catch(e){}},140)}
  catch(e){msg.innerHTML='⚠️ لم يُسمح باستخدام الكاميرا. اسمح للمتصفح بالكاميرا من الإعدادات، أو اكتب رقم الجهاز في الخانة.'}}
 async function startCam(){const msg=$('scanMsg');
  if(!('BarcodeDetector' in window)){return startCamJS(msg)}
- try{const det=new BarcodeDetector({formats:['qr_code']});scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=$('scanVideo');v.srcObject=scanStream;await v.play();
+ try{const det=new BarcodeDetector({formats:['qr_code']});scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false});const v=$('scanVideo');v.srcObject=scanStream;await v.play();
   scanTimer=setInterval(async()=>{try{const r=await det.detect(v);if(r&&r[0]){const raw=r[0].rawValue;if(raw===lastHit)return;lastHit=raw;setTimeout(()=>lastHit='',2500);const d=findFromCode(raw);
-   if(d){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scanCb(d)}else{msg.textContent='⚠️ رمز غير معروف — ليس من ملصقات هذا البرنامج'}}}catch(e){}},280)}
+   if(d){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}scanCb(d)}else{msg.textContent='⚠️ رمز غير معروف — ليس من ملصقات هذا البرنامج'}}}catch(e){}},150)}
  catch(e){msg.innerHTML='⚠️ تعذّر فتح الكاميرا. اسمح باستخدام الكاميرا للمتصفح (رمز القفل 🔒 بجانب العنوان)، أو اكتب رقم الجهاز في الخانة.'}}
 window.closeScanner=function(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const mb=$('modalback');if(mb)delete mb.dataset.scan;closeModal()};
 window.scanManualGo=function(){const v=$('scanManual').value.trim();if(!v)return;const d=findFromCode(v);if(d){$('scanManual').value='';scanCb(d)}else $('scanMsg').textContent='⚠️ لم أجد جهازًا بهذا الرقم'};
@@ -5229,15 +5235,28 @@ window.tourFilter=k=>{FILTER=k;tourShow()};
 
 /* ---------- تأشير جهاز + الحالة ---------- */
 window.tourMark=function(u,fromScan){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d)return;vib();
- const other=!inTour(t,d);
- modal('✅ '+NM(d),`<div class="tr-dev"><div><small>رقم البرنامج</small><b>${E(d._seq)}</b></div><div><small>الوزاري</small><b>${E(d._moh||'—')}</b></div><div><small>S/N</small><b>${E(SN(d)||'—')}</b></div><div><small>المكان المسجّل</small><b>${E(LOC(d))}</b></div></div>
+ const other=!inTour(t,d);const F=(t.found||{})[u]||{};const C=F.chk||{};let ph='';try{ph=window.PH?PH.thumb(d):''}catch(e){}
+ const CK=['الهيكل الخارجي سليم','الكيبل والقابس سليمان','يعمل بشكل طبيعي','الشاشة والإنذارات','الملحقات كاملة','نظيف','ملصق الباركود موجود','السلامة الكهربائية'];
+ modal('✅ '+NM(d),`<div class="tr-top">${ph?`<img src="${ph}" class="tr-ph">`:'<div class="tr-ph none">📷</div>'}<div class="tr-dev">
+ <div><small>رقم البرنامج</small><b>${E(d._seq)}</b></div><div><small>الوزاري</small><b>${E(d._moh||'—')}</b></div><div><small>S/N</small><b>${E(SN(d)||'—')}</b></div><div><small>المكان المسجّل</small><b>${E(LOC(d))}</b></div></div></div>
+ <div class="tr-tools"><button onclick="tourPhoto2('${u}')">📷 صورة</button><button onclick="tourEdit('${u}')">✏️ تعديل</button>${window.maMaint?`<button onclick="closeModal();setTimeout(()=>maMaint('${u}'),200)">🔧 صيانة</button>`:''}</div>
  ${other?`<div class="tr-warn">⚠️ هذا الجهاز مسجّل في «${E(LOC(d))}» وليس في هذا القسم.<button class="btn" onclick="tourMove('${u}')">🔀 انقله إلى «${E(t.dept)}»</button></div>`:''}
- ${document.body.classList.contains('mapp')&&window.maMaint?`<button class="btn secondary" style="width:100%;margin-top:10px" onclick="closeModal();setTimeout(()=>maMaint('${u}'),200)">🔧 سجّل صيانة لهذا الجهاز</button>`:''}<p class="tr-p" style="margin:10px 0 6px">ما حالته الآن؟</p><div class="tr-sts">${STS.map(([v,i,l,c])=>`<button style="--c:${c}" class="${stOf(d)===statusTextSafe(v)?'on':''}" onclick="tourSet('${u}','${v}')"><i>${i}</i>${l}</button>`).join('')}</div>`,
+ <p class="tr-p" style="margin:10px 0 6px">ما حالته الآن؟</p><div class="tr-sts">${STS.map(([v,i,l,c])=>`<button style="--c:${c}" class="${stOf(d)===statusTextSafe(v)?'on':''}" onclick="tourSet('${u}','${v}')"><i>${i}</i>${l}</button>`).join('')}</div>
+ <details class="tr-chkl" ${Object.keys(C).length?'open':''}><summary>🔍 فحص كامل للجهاز <em>${Object.values(C).filter(v=>v===1).length}✓ ${Object.values(C).filter(v=>v===0).length}✗</em></summary>
+ <div class="tr-ck">${CK.map((k,i)=>`<button data-k="${E(k)}" class="${C[k]===1?'ok':C[k]===0?'no':''}" onclick="tourCk('${u}',this)"><i>${C[k]===1?'✓':C[k]===0?'✗':'○'}</i>${E(k)}</button>`).join('')}</div>
+ <textarea id="trNote" rows="2" placeholder="ملاحظة الفحص (اختياري)" onchange="tourNote('${u}',this.value)">${E(F.note||'')}</textarea></details>`,
  `<button class="btn secondary" onclick="tourShow()">رجوع</button>${fromScan?`<button class="btn" onclick="tourSet('${u}','',1)">✓ تم — امسح التالي</button>`:`<button class="btn" onclick="tourSet('${u}','')">✓ موجود</button>`}`)};
+function fEnsure(t,u,d){t.found=t.found||{};if(!t.found[u])t.found[u]={at:now(),st:cl(d['الحالة'])};return t.found[u]}
+window.tourCk=function(u,btn){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d)return;const f=fEnsure(t,u,d);f.chk=f.chk||{};const k=btn.dataset.k;const v=f.chk[k];f.chk[k]=v===undefined?1:v===1?0:undefined;if(f.chk[k]===undefined)delete f.chk[k];
+ btn.className=f.chk[k]===1?'ok':f.chk[k]===0?'no':'';btn.querySelector('i').textContent=f.chk[k]===1?'✓':f.chk[k]===0?'✗':'○';
+ const s=btn.closest('details').querySelector('summary em');const V=Object.values(f.chk);s.textContent=V.filter(x=>x===1).length+'✓ '+V.filter(x=>x===0).length+'✗';save();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+window.tourNote=function(u,v){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d)return;fEnsure(t,u,d).note=v;save()};
+window.tourPhoto2=function(u){const d=DEV().find(x=>x._uid===u);if(!d||!window.phPick||!window.PH)return T('الصور غير متاحة',true);phPick(true,async files=>{T('⏳ حفظ الصورة…');try{await PH.add(u,files.slice(0,1));try{maRefresh()}catch(e){}T('📷 حُفظت صورة الجهاز')}catch(e){T('تعذّر حفظ الصورة',true)}setTimeout(()=>tourMark(u),300)})};
+window.tourEdit=function(u){closeModal();setTimeout(()=>{if(window.maEdit&&document.body.classList.contains('mapp')){maEdit(u);window.__trBack=1}else{try{editDevice(u)}catch(e){try{viewDevice(u)}catch(x){}}}},200)};
 function statusTextSafe(v){try{return statusText({'الحالة':v})}catch(e){return v}}
 window.tourSet=function(u,v,next){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d)return;
  if(v&&cl(d['الحالة'])!==v){d['الحالة']=v;d['عدل في']=now().replace('T',' ').slice(0,19)}
- t.found=t.found||{};t.found[u]={at:now(),st:cl(d['الحالة'])};save();T('✓ '+NM(d)+' — #'+d._seq);
+ t.found=t.found||{};t.found[u]=Object.assign(t.found[u]||{},{at:now(),st:cl(d['الحالة'])});save();T('✓ '+NM(d)+' — #'+d._seq);
  if(next||t.lastScan){t.lastScan=0;return tourScan()}tourShow()};
 window.tourMove=function(u){const t=cur();const d=DEV().find(x=>x._uid===u);if(!t||!d||t.dept==='*')return;const from=LOC(d);d['مكان تنصيب الجهاز']=t.dept;d['عدل في']=now().replace('T',' ').slice(0,19);
  t.moved.push({u,from,to:t.dept});save();T('🔀 نُقل إلى '+t.dept);tourMark(u)};
@@ -5389,13 +5408,17 @@ window.mxScanPick=function(){const tx=($('maTx')||{}).value||'';try{maClose()}ca
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function micFor(el){if(!el||el.dataset.mic)return;el.dataset.mic='1';const w=document.createElement('div');w.className='mx-micw';el.parentNode.insertBefore(w,el);w.appendChild(el);
  const b=document.createElement('button');b.type='button';b.className='mx-mic';b.title='اكتب بصوتك';b.textContent='🎙️';b.onclick=()=>mic(el,b);w.appendChild(b)}
-let REC=null;
-function mic(el,b){if(REC){try{REC.stop()}catch(e){}return}
- if(!SR){el.focus();T('🎙️ اضغط زر المايك في لوحة المفاتيح وتكلّم — هاتفك لا يدعم الكتابة الصوتية داخل التطبيق');return}
- try{const r=new SR();REC=r;r.lang='ar-IQ';r.interimResults=true;r.continuous=false;const base=cl(el.value);b.classList.add('on');b.textContent='⏺';
-  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;el.value=(base?base+' ':'')+t;el.dispatchEvent(new Event('input'))};
-  r.onerror=e=>{if(e.error==='not-allowed')T('اسمح للمتصفح باستخدام المايكروفون',true);else if(e.error!=='no-speech'&&e.error!=='aborted')T('تعذّر التعرّف على الصوت',true)};
-  r.onend=()=>{REC=null;b.classList.remove('on');b.textContent='🎙️'};r.start();T('🎙️ تكلّم الآن…')}catch(e){REC=null;T('تعذّر تشغيل المايكروفون',true)}}
+let REC=null,RECON=false;
+function mic(el,b){if(RECON){RECON=false;try{REC&&REC.stop()}catch(e){}return}
+ if(!SR){el.focus();T('🎙️ اضغط زر المايك في لوحة المفاتيح وتكلّم — أسرع على هذا الهاتف');return}
+ let base=cl(el.value),fin='';RECON=true;b.classList.add('on');b.textContent='⏹';
+ const startOne=()=>{let r;try{r=new SR()}catch(e){RECON=false;return}REC=r;r.lang='ar-IQ';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+  r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=(fin?' ':'')+x[0].transcript.trim();else inter+=x[0].transcript}
+   el.value=[base,fin,inter.trim()].filter(Boolean).join(' ');el.dispatchEvent(new Event('input'))};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){RECON=false;T('اسمح للمتصفح باستخدام المايكروفون',true)}};
+  r.onend=()=>{if(RECON){base=[base,fin].filter(Boolean).join(' ');fin='';try{startOne()}catch(e){RECON=false}}else{REC=null;b.classList.remove('on');b.textContent='🎙️';el.value=[base,fin].filter(Boolean).join(' ');el.dispatchEvent(new Event('input'))}};
+  try{r.start()}catch(e){}};
+ startOne();T('🎙️ تكلّم — اضغط ⏹ عند الانتهاء')}
 /* تفعيل المايك تلقائيًا على خانات الكتابة في النوافذ */
 const watch=new MutationObserver(()=>{enhanceSheet();['maFD','maFx','dcText','maFaultD','maFdesc'].forEach(id=>{const el=$(id);if(el&&el.tagName==='TEXTAREA')micFor(el)});document.querySelectorAll('#maSheetIn textarea,#modalback textarea').forEach(t=>{if(!t.dataset.mic&&t.offsetParent)micFor(t)})});
 function startWatch(){try{watch.observe(document.body,{childList:true,subtree:true})}catch(e){}}
@@ -5439,6 +5462,7 @@ hook();
 /* زر «أمر صيانة» على كل صيانة في المنجز وبطاقة الجهاز */
 document.addEventListener('click',e=>{const ev=e.target.closest&&e.target.closest('.ma-ev[data-mid]');if(ev){mxOrder(ev.dataset.mid)}},true);
 window.MX={order:mxOrder,wa:mxWa};
+(function hk(){if(!window.maSaveDev||window.maSaveDev.__tr)return setTimeout(hk,600);const o=window.maSaveDev;const w=async function(u){const r=await o.apply(this,arguments);if(window.__trBack&&u){window.__trBack=0;setTimeout(()=>{try{maClose()}catch(e){}tourMark(u)},450)}return r};w.__tr=1;window.maSaveDev=w})();
 })();
 
 </script>
