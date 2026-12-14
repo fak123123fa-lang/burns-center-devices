@@ -3,7 +3,7 @@
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.14.1130"</script>
+<script>window.APP_VERSION="2026.12.14.1200"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -1343,6 +1343,13 @@ html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.seco
 .qs-moh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:12px;color:#2f43a8}.qs-moh select{flex:1;min-width:150px;font:inherit;font-size:12px;direction:ltr;border:1px solid #c9d3f5;border-radius:8px;padding:5px;background:#f5f7ff}.qs-moh span{font-weight:700}.qs-moh .df{color:#b3261e}
 .qs-um{margin-top:10px;background:#f3f6ff;border:1px solid #c9d3f5;border-radius:12px;padding:8px 10px;font-size:12.5px}.qs-um b{display:block;color:#2f43a8;margin-bottom:4px}.qs-um div{direction:ltr;text-align:left;padding:2px 0;border-bottom:1px dashed #d8def5}.qs-um small{display:block;color:#5b6f82;margin-top:4px}
 .qs-opt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;background:#effbf8;border:1px solid #9fdcc9;border-radius:12px;padding:10px;font-weight:800;font-size:13.5px}.qs-opt input{width:20px;height:20px;accent-color:#19B39C}.qs-opt small{width:100%;font-weight:500;color:#4b6670}
+.qs-tabs button{font-size:12px!important;padding:8px 4px!important}
+.qd-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.qd-sum button{border:1px solid #dbe6ea;background:#f4f7f9;border-radius:12px;padding:8px 2px;font:inherit;cursor:pointer}.qd-sum b{display:block;font-size:20px;color:#0b4f57}.qd-sum small{font-size:11px;color:#4b6670}.qd-sum .w{background:#fff6e6;border-color:#f3d08a}.qd-sum .w b{color:#a55d00}.qd-sum .g{background:#effbf8}.qd-sum .b{background:#f3f6ff}.qd-sum .b b{color:#2f43a8}
+.qd-l h4{margin:12px 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}.qd-all{margin-inline-start:auto;border:0;background:#0b4f57;color:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
+.qd-c{border:1px solid #f3d08a;background:#fffaf0;border-radius:12px;padding:8px;margin-bottom:6px}.qd-h b{display:block;font-size:14px}.qd-h small{direction:ltr;display:block;text-align:left;color:#2f43a8;font-size:11.5px}
+.qd-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2px;margin-top:6px;font-size:12.5px;text-align:center}.qd-g i{font-style:normal;font-weight:800;color:#8a6a2a;font-size:11.5px}.qd-g span{text-align:right;white-space:nowrap}.qd-g b{background:#fff;border-radius:6px;padding:2px}.qd-g .d{font-weight:900}.qd-g b.d{direction:ltr;unicode-bidi:isolate}.qd-g b.x{background:#fde0dc;color:#b3261e}.qd-old table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}.qd-c th,.qd-c td{border:1px solid #eadfc4;padding:3px 4px;text-align:center}.qd-c th{background:#fbf1da}.qd-c td:first-child{text-align:right;white-space:nowrap}.qd-c tr.d td{font-weight:800}.qd-c td.x{background:#fde0dc;color:#b3261e}
+.qd-a{margin-top:6px}.qd-a button{width:100%;border:1px solid #c9d3f5;background:#f3f6ff;color:#2f43a8;border-radius:10px;padding:7px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.qd-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border-bottom:1px dashed #e3ebee;padding:6px 2px;font-size:13px}.qd-r span{color:#5b6f82;font-size:12px}.qd-r.en{direction:ltr;text-align:left}.qd-r button{margin-inline-start:auto;border:1px solid #9fdcc9;background:#effbf8;color:#0b6b60;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
 </style>
 </head><body>
 <div id="splash"><div class="pulse"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
@@ -5510,8 +5517,8 @@ window.qStatus=function(){const s=S();SEL=SEL||curQ();const prev=s.hist[qKey({y:
  const chg=r=>{if(!prev)return '';const p=prev.find(x=>x.n===r.n);if(!p)return 'new';return (p.g!==r.g||p.b!==r.b||p.t!==r.t)?'chg':''};
  const TY=mohTypes();const UM=unmatched();
  modal('📋 الموقف الفصلي للأجهزة الطبية',`<div class="qs-q"><select onchange="qsSel(this.value)">${[SEL.y-1,SEL.y,SEL.y+1].flatMap(y=>[0,1,2,3].map(q=>`<option value="${y}-${q}" ${y===SEL.y&&q===SEL.q?'selected':''}>الأشهر ${QM[q]} — ${AR(y)}${s.hist[y+'-Q'+(q+1)]?' ✓':''}</option>`)).join('')}</select></div>
- <div class="qs-tabs"><button class="${TAB==='form'?'on':''}" onclick="qsTab('form')">📝 الاستمارة (${AR(rows.length)})</button><button class="${TAB==='prog'?'on':''}" onclick="qsTab('prog')">🏥 أجهزة البرنامج (${AR(P.length)})${qsDue()?' <em>تحديث</em>':''}</button></div>
- ${TAB==='form'?`<div class="qs-sum"><div><b>${AR(tot[0])}</b><small>العدد الكلي</small></div><div><b>${AR(tot[1])}</b><small>الصالح</small></div><div class="bad"><b>${AR(tot[2])}</b><small>العاطل</small></div></div>
+ <div class="qs-tabs"><button class="${TAB==='form'?'on':''}" onclick="qsTab('form')">📝 الاستمارة (${AR(rows.length)})</button><button class="${TAB==='diff'?'on':''}" onclick="qsTab('diff')">⚖️ الفرق${(()=>{const n=diffData().diff.length+diffData().mohOnly.length;return n?' <em>'+AR(n)+'</em>':''})()}</button><button class="${TAB==='prog'?'on':''}" onclick="qsTab('prog')">🏥 أجهزة البرنامج (${AR(P.length)})${qsDue()?' <em>تحديث</em>':''}</button></div>
+ ${TAB==='diff'?diffBody():TAB==='form'?`<div class="qs-sum"><div><b>${AR(tot[0])}</b><small>العدد الكلي</small></div><div><b>${AR(tot[1])}</b><small>الصالح</small></div><div class="bad"><b>${AR(tot[2])}</b><small>العاطل</small></div></div>
  <div class="qs-list">${rows.map((r,i)=>`<div class="qs-r ${chg(r)}"><div class="qs-n"><em>${AR(i+1)}</em><input value="${E(r.n)}" onchange="qsEd(${i},'n',this.value)"><button class="x" onclick="qsDel(${i})">✕</button></div>
  <div class="qs-c"><label>صالح<span><button onclick="qsInc(${i},'g',-1)">−</button><b>${AR(r.g)}</b><button onclick="qsInc(${i},'g',1)">+</button></span></label><label>عاطل<span><button onclick="qsInc(${i},'b',-1)">−</button><b class="bd">${AR(r.b)}</b><button onclick="qsInc(${i},'b',1)">+</button></span></label><label>الكلي<b class="tt">${AR(r.t)}</b></label></div>
  <input class="qs-j" value="${E(r.j)}" placeholder="الجهة المجهزة" onchange="qsEd(${i},'j',this.value)">
@@ -5523,7 +5530,34 @@ window.qStatus=function(){const s=S();SEL=SEL||curQ();const prev=s.hist[qKey({y:
  :`<p class="qs-hint">قائمة محدثة تلقائيًا بكل الأجهزة المسجّلة في البرنامج (${AR((db.devices||[]).length)} جهاز) مجمّعة حسب الاسم. تُرسل لك على تلغرام كل شهرين.</p>
  <div class="qs-list">${P.map((r,i)=>`<div class="qs-r"><div class="qs-n"><em>${AR(i+1)}</em><b class="pn">${E(r.n)}</b></div><div class="qs-pc"><span>الكلي <b>${AR(r.t)}</b></span><span>صالح <b>${AR(r.g)}</b></span><span class="bd">عاطل <b>${AR(r.b)}</b></span><span>${E(r.j)}</span></div><small class="qs-loc">📍 ${E(r.loc)}</small></div>`).join('')}</div>`}
  <details class="qs-set"><summary>⚙️ الأسماء في الكتب</summary><label>صفة المدير<input value="${E(s.directorT)}" onchange="qsSet('directorT',this.value)"></label><label>اسم المدير<input value="${E(s.director)}" onchange="qsSet('director',this.value)"></label><label>اسم المهندس<input value="${E(s.eng)}" onchange="qsSet('eng',this.value)"></label></details>`,
- `<button class="btn secondary" onclick="closeModal()">إغلاق</button>${TAB==='form'?`<button class="btn secondary" onclick="qsOut('doc')">📝 Word</button><button class="btn" onclick="qsOut('pdf')">📄 الكتاب + المطالعة + الاستمارة</button>`:`<button class="btn secondary" onclick="qsList('csv')">📊 Excel</button><button class="btn" onclick="qsList('pdf')">📄 PDF</button>`}`)};
+ `<button class="btn secondary" onclick="closeModal()">إغلاق</button>${TAB==='diff'?`<button class="btn" onclick="qdPdf()">📄 تقرير الفروقات</button>`:TAB==='form'?`<button class="btn secondary" onclick="qsOut('doc')">📝 Word</button><button class="btn" onclick="qsOut('pdf')">📄 الكتاب + المطالعة + الاستمارة</button>`:`<button class="btn secondary" onclick="qsList('csv')">📊 Excel</button><button class="btn" onclick="qsList('pdf')">📄 PDF</button>`}`)};
+
+/* ⚖️ الفرق بين الاستمارة والبرنامج الوزاري */
+function diffData(){const s=S();const rows=s.rows.map((r,i)=>{const o=r.m?mohOf(r.m):null;return {i,r,o}});
+ const same=[],diff=[],formOnly=[];rows.forEach(x=>{if(!x.o){formOnly.push(x);return}const t=+x.r.t||0,g=+x.r.g||0,b=+x.r.b||0;if(t===x.o.t&&g===x.o.g&&b===x.o.b)same.push(x);else diff.push(x)});
+ return {same,diff,formOnly,mohOnly:unmatched()}}
+function diffBody(){const D=diffData();const sg=n=>n>0?'+'+AR(n):n<0?'−'+AR(-n):'٠';
+ const card=x=>{const r=x.r,o=x.o,dt=(+r.t||0)-o.t,dg=(+r.g||0)-o.g,db=(+r.b||0)-o.b;
+  return `<div class="qd-c"><div class="qd-h"><b>${E(r.n)}</b><small>${E(o.n)}</small></div>
+  <div class="qd-g"><i></i><i>الكلي</i><i>الصالح</i><i>العاطل</i><span>📝 الاستمارة</span><b>${AR(+r.t||0)}</b><b>${AR(+r.g||0)}</b><b>${AR(+r.b||0)}</b><span>🏛️ الوزاري</span><b>${AR(o.t)}</b><b>${AR(o.g)}</b><b>${AR(o.b)}</b>
+  <span class="d">الفرق</span><b class="d ${dt?'x':''}">${sg(dt)}</b><b class="d ${dg?'x':''}">${sg(dg)}</b><b class="d ${db?'x':''}">${sg(db)}</b></div>
+  <div class="qd-a"><button onclick="qdTake(${x.i})">⬅️ انقل أرقام الوزاري للاستمارة</button></div></div>`};
+ return `<div class="qd-sum"><button onclick="qdGo('qd-diff')" class="w"><b>${AR(D.diff.length)}</b><small>⚠️ مختلف</small></button><button onclick="qdGo('qd-same')" class="g"><b>${AR(D.same.length)}</b><small>✅ مطابق</small></button><button onclick="qdGo('qd-fo')"><b>${AR(D.formOnly.length)}</b><small>📝 بالاستمارة فقط</small></button><button onclick="qdGo('qd-mo')" class="b"><b>${AR(D.mohOnly.length)}</b><small>🏛️ بالوزاري فقط</small></button></div>
+ <div class="qs-list qd-l">
+ <h4 id="qd-diff">⚠️ المختلف (${AR(D.diff.length)})${D.diff.length?` <button class="qd-all" onclick="qdTakeAll()">انقل الكل</button>`:''}</h4>${D.diff.map(card).join('')||'<p class="qs-hint">🎉 لا يوجد اختلاف</p>'}
+ <h4 id="qd-mo">🏛️ في الوزاري وغير موجود بالاستمارة (${AR(D.mohOnly.length)})</h4>${D.mohOnly.map(o=>`<div class="qd-r en">${E(o.n)} <span>الكلي ${AR(o.t)} • صالح ${AR(o.g)}${o.b?' • عاطل '+AR(o.b):''}</span><button onclick="qdAddMoh('${E(o.n).replace(/'/g,'&#39;')}')">＋ أضفه للاستمارة</button></div>`).join('')||'<p class="qs-hint">لا شيء</p>'}
+ <h4 id="qd-same">✅ المطابق (${AR(D.same.length)})</h4>${D.same.map(x=>`<div class="qd-r">✓ ${E(x.r.n)} <span>${AR(+x.r.t||0)}</span></div>`).join('')}
+ <h4 id="qd-fo">📝 في الاستمارة فقط — غير مسجّل بالوزاري (${AR(D.formOnly.length)})</h4>${D.formOnly.map(x=>`<div class="qd-r">${E(x.r.n)} <span>${AR(+x.r.t||0)}</span></div>`).join('')}
+ </div>`}
+window.qdGo=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({block:'start'})};
+window.qdTake=i=>{const r=S().rows[i];if(!r||!r.m)return;const o=mohOf(r.m);r.t=o.t;r.g=o.g;r.b=o.b;save();T('✓ نُقلت أرقام الوزاري إلى «'+r.n+'»');qStatus()};
+window.qdTakeAll=()=>{const D=diffData();if(!confirm('نقل أرقام البرنامج الوزاري إلى '+D.diff.length+' جهاز في الاستمارة؟'))return;D.diff.forEach(x=>{x.r.t=x.o.t;x.r.g=x.o.g;x.r.b=x.o.b});save();T('✓ تم');qStatus()};
+window.qdAddMoh=n=>{const o=mohOf(n);S().rows.push({n,t:o.t,g:o.g,b:o.b,j:'وزاري',m:n});save();T('＋ أُضيف للاستمارة');qStatus()};
+window.qdPdf=function(){const D=diffData();const rows=[...D.diff.map(x=>[x.r.n,x.o.n,+x.r.t||0,x.o.t,+x.r.g||0,x.o.g,+x.r.b||0,x.o.b,'مختلف']),...D.mohOnly.map(o=>['—',o.n,'',o.t,'',o.g,'',o.b,'بالوزاري فقط']),...D.formOnly.map(x=>[x.r.n,'—',+x.r.t||0,'',+x.r.g||0,'',+x.r.b||0,'','بالاستمارة فقط'])];
+ const doc={title:'الفرق بين الاستمارة والبرنامج الوزاري — '+new Date().toISOString().slice(0,10),metaLines:[],summary:[['مختلف',D.diff.length],['مطابق',D.same.length],['بالوزاري فقط',D.mohOnly.length],['بالاستمارة فقط',D.formOnly.length]],
+  tableTitle:'الفروقات',columns:[{h:'الاستمارة',w:22},{h:'البرنامج الوزاري',w:26},{h:'كلي (استمارة)',w:7,center:1},{h:'كلي (وزاري)',w:7,center:1},{h:'صالح (استمارة)',w:7,center:1},{h:'صالح (وزاري)',w:7,center:1},{h:'عاطل (استمارة)',w:7,center:1},{h:'عاطل (وزاري)',w:7,center:1},{h:'الملاحظة',w:12,center:1}],rows};
+ try{XP.__ctx={html:()=>XP.pdfHtml(doc),doc,title:doc.title};XP.pdf(doc)}catch(e){T('تعذّر',true)}};
+
 window.qsSel=v=>{const [y,q]=v.split('-').map(Number);SEL={y,q};qStatus()};
 window.qsTab=k=>{TAB=k;qStatus()};
 window.qsSet=(k,v)=>{S()[k]=typeof v==='boolean'?v:cl(v);save()};
