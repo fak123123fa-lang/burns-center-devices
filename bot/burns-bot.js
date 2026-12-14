@@ -481,6 +481,24 @@ async function activity(req) {
   return J({ ok: true, n });
 }
 
+
+/* ---------------- 📋 كل شهرين: قائمة الأجهزة المحدثة ---------------- */
+async function bimonthly(req) {
+  const b = await req.json().catch(() => ({}));
+  const s = await rest("org_secrets?k=eq.burns_act&select=v"); if (!s || !s[0] || b.secret !== s[0].v) return J({ error: "forbidden" }, 403);
+  const S = await loadState(); if (!S) return J({ error: "no_state" }, 400);
+  const D = S.data.devices || []; const m = new Map();
+  for (const d of D) { const n = dname(d), k = n.toLowerCase().replace(/\s+/g, " "); if (!m.has(k)) m.set(k, { n, t: 0, g: 0, b: 0, j: new Set(), l: new Set() }); const o = m.get(k); o.t++; if (stat(d) === "صالح") o.g++; else o.b++;
+    const j = cl(d["جهة الشراء"]); if (j) o.j.add(/وزار|كيماديا/.test(j) ? "وزاري" : /مشتري|ذاتي/.test(j) ? "مشتريات" : /لا تتوفر/.test(j) ? "غير محدد" : j); o.l.add(loc(d)); }
+  const L = [...m.values()].sort((a, b) => b.t - a.t || a.n.localeCompare(b.n));
+  const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const csv = "﻿" + [["ت", "اسم الجهاز", "العدد الكلي", "الصالح", "العاطل", "الجهة المجهزة", "الأقسام"], ...L.map((o, i) => [i + 1, o.n, o.t, o.g, o.b, [...o.j].join(" + "), [...o.l].join("، ")])].map((r) => r.map(q).join(",")).join("\r\n");
+  const T = bagh(), G = L.reduce((a, o) => a + o.g, 0), Bd = L.reduce((a, o) => a + o.b, 0);
+  const cap = `🏥 <b>${H(CENTER)}</b>\n📋 <b>قائمة الأجهزة الطبية المحدثة</b> — ${H(T.date)}\n\n📟 ${H(D.length)} جهاز • ${H(L.length)} نوع\n✅ صالح: ${H(G)} • ⛔ عاطل/صيانة: ${H(Bd)}\n\nافتح «📋 الموقف الفصلي» في البرنامج لتجهيز المطالعة والكتاب.`;
+  let n = 0; for (const chat of await owners()) { try { await sendDoc(chat, "قائمة_الأجهزة_الطبية_" + T.date + ".csv", new TextEncoder().encode(csv), cap, "text/csv"); n++; } catch (e) { console.error(e); } }
+  return J({ ok: true, sent: n, types: L.length });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const url = new URL(req.url), action = url.searchParams.get("action");
@@ -488,6 +506,7 @@ Deno.serve(async (req) => {
     if (action === "report") return await report(req);
     if (action === "card") return await card(url);
     if (action === "activity") return await activity(req);
+    if (action === "bimonthly") return await bimonthly(req);
     if (action === "signup") { if (!(await ownerOf(req))) return J({ error: "signup_disabled" }, 403); return await signup(req); }
     if (action === "cron-backup" || action === "cron-daily") { const c = await cfg(true); if (!c.secret || req.headers.get("x-cron-key") !== c.secret) return J({ error: "forbidden" }, 403);
       if (action === "cron-daily") return J(await daily());
