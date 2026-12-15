@@ -2,13 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الأجهزة الطبية">
-<script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.15.1830"</script>
+<script>
+/* ⚡ معاينة وطباعة فورية: الخطوط لا تحجب العرض، والطباعة تنتظر الجاهزية فقط */
+window.FIXH=function(h){h=String(h||'');const links=[];h=h.replace(/<link[^>]+(?:fonts\.googleapis|fonts\.gstatic|jsdelivr)[^>]*>/gi,m=>{if(/stylesheet/i.test(m))links.push(m);return ''}).replace(/@import\s+url\([^)]*fonts\.googleapis[^)]*\);?/gi,'');
+ const fb='<style>body{font-family:"Noto Naskh Arabic","Traditional Arabic","Simplified Arabic","Times New Roman",Tahoma,Arial,sans-serif}#busyDot{position:fixed;top:12px;left:50%;transform:translate(-50%,-30px);opacity:0;z-index:9999;background:#0f5f6e;color:#fff;border-radius:999px;padding:7px 14px 7px 12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px #0003;transition:.15s;pointer-events:none}#busyDot.on{opacity:1;transform:translate(-50%,0)}#busyDot i{width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:bdSpin .6s linear infinite}@keyframes bdSpin{to{transform:rotate(360deg)}}</style>';
+ h=/<\/head>/i.test(h)?h.replace(/<\/head>/i,fb+'</head>'):fb+h;
+ return links.length?(/<\/body>/i.test(h)?h.replace(/<\/body>(?![\s\S]*<\/body>)/i,links.join('')+'</body>'):h+links.join('')):h};
+window.__readyPrint=function(win,done){let fired=false;const go=()=>{if(fired)return;fired=true;try{done()}catch(e){}};
+ try{const d=win.document;const imgs=[...d.images].filter(i=>!i.complete);const fr=d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve();
+  Promise.all([fr,...imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>setTimeout(go,60))}catch(e){setTimeout(go,300)}
+ setTimeout(go,1500)};
+</script><script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
+<script>window.APP_VERSION="2026.12.15.2130"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--navy:#0f2a40;--navy2:#16405e;--teal:#0d9488;--bg:#eef3f8;--card:#ffffff;--ink:#132a3b;--muted:#6b7f92;--line:#e2e9f1;
 --soft:#f5f8fb;--soft2:#eaf1f7;--hover:#f2f7fb;--green:#14895c;--red:#d14551;--amber:#c27a0e;--blue:#2c6bc4;--purple:#7451c9;
@@ -612,7 +622,7 @@ html.locked .app{visibility:hidden}
 #fsPreview.open{display:flex;animation:fadeIn .2s}
 .pv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
 .pv-bar b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}.pv-bar div{display:flex;gap:6px;flex-shrink:0}
-.pv-frame{flex:1;width:100%;border:0;background:#fff}
+.pv-frame{flex:1;width:100%;min-height:0;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Ctext x='80' y='25' font-size='14' text-anchor='middle' fill='%23999' font-family='sans-serif'%3E…%3C/text%3E%3C/svg%3E") center/160px no-repeat}
 .pv-body.img{flex:1;display:grid;place-items:center;overflow:auto;padding:16px}.pv-body img{max-width:100%;background:#fff;border-radius:12px}
 /* ===== MOH sync ===== */
 .mohsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -2090,7 +2100,7 @@ window.closeFileSheet=()=>{const el=document.getElementById('fileSheet');if(el){
 const fsHtml=()=>__fs&&(__fs.print||(__fs.ctx&&__fs.ctx.html&&(typeof __fs.ctx.html==='function'?(__fs.ctx._h=__fs.ctx._h||__fs.ctx.html()):__fs.ctx.html)));
 const hint=t=>{const h=document.getElementById('fsHint');if(h)h.textContent=t};
 window.fsOpen=()=>{if(!__fs)return;const w=window.open(__fs.url,'_blank');if(!w){hint('⚠️ المتصفح منع فتح نافذة جديدة. افتح الملف من مجلد التنزيلات، أو اسمح بالنوافذ المنبثقة.')}else hint('تم فتح الملف. إذا لم يظهر، افتحه من مجلد التنزيلات على جهازك.')};
-window.fsPreview=()=>{const h=fsHtml();if(!h)return;const u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'}));const w=window.open(u,'_blank');if(!w)hint('⚠️ اسمح بالنوافذ المنبثقة لعرض المعاينة.')};
+window.fsPreview=()=>{const h=fsHtml();if(!h)return;let ov=document.getElementById('fsPreview');if(!ov){ov=document.createElement('div');ov.id='fsPreview';document.body.appendChild(ov)}ov.innerHTML=`<div class="pv-bar"><b>👁 معاينة</b><div><button class="btn small" onclick="fsPrint()">🖨️ طباعة</button><button class="btn small secondary" onclick="document.getElementById('fsPreview').className=''">✕ إغلاق</button></div></div><iframe class="pv-frame"></iframe>`;ov.querySelector('iframe').srcdoc=FIXH(h);ov.className='open'};
 window.fsPrint=()=>{if(!__fs)return;const ext=(__fs.name.split('.').pop()||'').toLowerCase();let h=fsHtml();if(!h&&ext==='png')h=`<!doctype html><html><body style="margin:0;display:grid;place-items:center;min-height:100vh"><img src="${__fs.url}" style="width:90mm"></body></html>`;if(!h){hint('هذا النوع من الملفات لا يُطبع من المتصفح — افتحه ثم اطبعه.');return}X.__printFrame(h)};
 window.fsShare=async()=>{if(!__fs)return;let blob=__fs.blob,name=__fs.name;if(__fs.print){blob=new Blob([__fs.print],{type:'text/html'});name=__fs.name}
  const type=blob.type||'application/octet-stream';try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name.replace(/_/g,' ')});hint('✓ تمت المشاركة');return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -2247,11 +2257,11 @@ h2.pb{page-break-before:always;color:#0f2a40;font-size:16px;text-align:center}
 };
 X.pdf=function(o){X.printDoc(X.pdfHtml(o),o.title)};
 X.printDoc=function(html,title){title=title||((html.match(/<title>([^<]*)<\/title>/)||[])[1])||'تقرير';fileSheet({print:html,name:safeName(title+'_'+stamp())+'.html'})};
-X.__printFrame=function(html){
+X.__printFrame=function(html){html=FIXH(html);
  let f=$('xpPrintFrame');if(f)f.remove();
- f=document.createElement('iframe');f.id='xpPrintFrame';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(f);
+ f=document.createElement('iframe');f.id='xpPrintFrame';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-12000px;top:0;width:1100px;height:1500px;border:0;opacity:0;pointer-events:none';document.body.appendChild(f);
  const d=f.contentWindow.document;d.open();d.write(html);d.close();
- setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),400)}}},350);
+ __readyPrint(f.contentWindow,()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();__readyPrint(w,()=>w.print())}}});
 };
 
 /* ---- تعريف مجموعات البيانات ---- */
@@ -2989,7 +2999,7 @@ function htmlOf(){if(!S)return '';const h=S.ctx&&S.ctx.html;return typeof h==='f
 window.shPreview=function(){if(!S)return;const ext=(S.name.split('.').pop()||'').toLowerCase();let ov=$('fsPreview');if(!ov){ov=document.createElement('div');ov.id='fsPreview';document.body.appendChild(ov)}
  const head=`<div class="pv-bar"><b>👁 ${esc(S.name)}</b><div>${DL?`<button class="btn small" onclick="shDL()">💾 حفظ / مشاركة</button>`:''}<button class="btn small secondary" onclick="document.getElementById('fsPreview').className=''">✕ إغلاق</button></div></div>`;
  if(ext==='png'){ov.innerHTML=head+`<div class="pv-body img"><img src="${S.url}"></div>`}
- else{const h=htmlOf();if(h){ov.innerHTML=head+'<iframe class="pv-frame"></iframe>';ov.querySelector('iframe').srcdoc=h}else if(ext==='pdf'){ov.innerHTML=head+`<iframe class="pv-frame" src="${S.url}"></iframe>`}else{hint('لا توجد معاينة لهذا الملف');return}}
+ else{const h=htmlOf();if(h){ov.innerHTML=head+'<iframe class="pv-frame"></iframe>';ov.querySelector('iframe').srcdoc=FIXH(h)}else if(ext==='pdf'){ov.innerHTML=head+`<iframe class="pv-frame" src="${S.url}"></iframe>`}else{hint('لا توجد معاينة لهذا الملف');return}}
  ov.className='open'};
 window.shPrint=async function(){if(!S)return;const ext=(S.name.split('.').pop()||'').toLowerCase();
  if(DL){ // داخل تطبيق Claude: الطباعة تتم من قائمة المشاركة عبر ملف PDF
@@ -5800,4 +5810,12 @@ window.mvPrint=function(){const N=NM();const L=MV();const h=`<!doctype html><htm
  <div class="sg3"><div></div><div>المهندس<br>${E(N.eng)}<br>مسؤول وحدة إدارة الأجهزة الطبية</div><div>${E(N.dirT)}<br>${E(N.dir)}<br>مدير المركز</div></div></div></body></html>`;try{XP.printDoc(h,'سجل_حركة_الأجهزة')}catch(e){}};
 })();
 </script>
-</body></html>
+<script>
+(function(){const N=['qsOut','qsList','qdPdf','jdOut','monOut','dhPrint','mvPrint','mtExport','mtOrders','tourSigns','printLabelsFor','qsHtml'];
+ const busy=()=>{let b=document.getElementById('busyDot');if(!b){b=document.createElement('div');b.id='busyDot';b.innerHTML='<i></i>جاري التجهيز…';document.body.appendChild(b)}b.className='on';clearTimeout(b._t);b._t=setTimeout(()=>b.className='',2500)};
+ window.__busy=busy;
+ const wrap=()=>N.forEach(n=>{const f=window[n];if(typeof f!=='function'||f.__w||n==='qsHtml')return;const g=function(){const a=arguments,t=this;busy();return new Promise(r=>requestAnimationFrame(()=>setTimeout(()=>{try{r(f.apply(t,a))}catch(e){console.error(e);r()}finally{const b=document.getElementById('busyDot');if(b)b.className=''}},0)))};g.__w=1;window[n]=g});
+ wrap();setTimeout(wrap,1500);setTimeout(wrap,5000);
+ document.addEventListener('click',e=>{const b=e.target.closest('button,.fs-b,.qd-b');if(!b)return;const t=(b.getAttribute('onclick')||'')+b.textContent;if(/print|Print|pdf|Pdf|Out\(|معاينة|طباعة|PDF|Word|Excel/.test(t))busy()},true);
+})();
+</script></body></html>
