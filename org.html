@@ -22,7 +22,7 @@ try{var F=IDBFactory.prototype,op=F.open,dl=F.deleteDatabase;F.open=function(n,v
 })();</script>
 <link rel="manifest" href="org.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أجهزة المؤسسة">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.16.0930"</script>
+<script>window.APP_VERSION="2026.12.16.0950"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -5696,7 +5696,7 @@ const ENX={'اشعهمتحرك+طابعهافلامالاشعه':'Conventional R
 const fixJ=j=>[...new Set(cl(j).replace(/ضمن\s*البناي[ةه]/g,'مناقلة').replace(/\s*-?\s*قيد\s*الاستهلاك/g,'').split(/\s*\+\s*/).map(cl).filter(Boolean))].join(' + ');
 function fromJard(q){const J=(db.jard&&db.jard.rows)||[];if(!J.length)return;if(!q.jmeta){q.jmeta={};(q.rows||[]).forEach(r=>{const k=qnz(r.n);if(!q.jmeta[k])q.jmeta[k]={e:r.e||'',j:r.j||''}})}
  const seen=new Set();q.rows=J.map(r=>{const k=qnz(r.n.replace(/\s*\+\s*/g,'+'));const k2=qnz(r.n);const dup=seen.has(k2);seen.add(k2);const o=(q.jmeta[k2]||q.jmeta[k])||{};const nw=r.st==='جديد';const xr=/طابع/.test(r.n)&&/اشع/.test(r.n);
-  return{n:r.n,e:(q.jmeta[k2+'#e'])||(xr?'Conventional Radiographic Mobile Unit (Canon MobiRex i9) + X-Ray Film Printer (Carestream)':o.e)||ENX[k]||ENX[k2]||'',m:'',t:+r.qj||0,g:+r.qj||0,b:0,j:fixJ(q.jmeta[k2+'#j']||(nw&&dup?'':o.j)||(nw&&!dup?'وزاري':'')),src:'jard'}})}
+  return{n:r.n,e:(q.jmeta[k2+'#e'])||(xr?'Conventional Radiographic Mobile Unit (Canon MobiRex i9) + X-Ray Film Printer (Carestream)':o.e)||ENX[k]||ENX[k2]||'',m:'',t:+r.qj||0,g:+r.qj||0,b:0,j:fixJ(r.sup||q.jmeta[k2+'#j']||(nw&&dup?'':o.j)||(nw&&!dup?'وزاري':'')),src:'jard'}})}
 const QM=['١-٢-٣','٤-٥-٦','٧-٨-٩','١٠-١١-١٢'];
 const S=()=>{if(!db.qstat||!Array.isArray(db.qstat.rows)){db.qstat={rows:SEED.map(r=>({n:r[0],t:r[1],g:r[2],b:r[3],j:r[4],m:r[5]})),hist:{},director:'مصطفى محمد قاسم',directorT:'الطبيب الاختصاص',eng:'فرقان كاظم عبد الحسن',lastList:'',withMoh:true}}
  const q=db.qstat;if(q.src==='jard'){fromJard(q);return q}if(q.uv!==4&&(db.devices||[]).length){unify(q)}if(q.uv===4)liveSync(q);if(!q.mapped){q.rows.forEach(r=>{if(r.m===undefined){const x=SEED.find(z=>z[0]===r.n);r.m=x?x[5]:''}});q.mapped=1;if(q.withMoh===undefined)q.withMoh=true}return q};
