@@ -22,7 +22,7 @@ try{var F=IDBFactory.prototype,op=F.open,dl=F.deleteDatabase;F.open=function(n,v
 })();</script>
 <link rel="manifest" href="org.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f5f6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أجهزة المؤسسة">
 <script>window.__HOSTED=1;window.BIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.BIP=e});try{if(!localStorage.getItem("medtech_uv20_added_v1"))localStorage.setItem("medtech_uv20_added_v1","1")}catch(e){}</script>
-<script>window.APP_VERSION="2026.12.16.0915"</script>
+<script>window.APP_VERSION="2026.12.16.0930"</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef3f8">
 <title>نظام إدارة الأجهزة الطبية | المركز التخصصي للحروق</title>
@@ -5689,9 +5689,17 @@ function unify(q){const P=progList();const has=m=>m&&P.find(o=>lc(o.n)===lc(m));
 function liveSync(q){q.rows.forEach(r=>{if(!r.m)return;const o=mohOf(r.m);if(o&&o.t){r.t=o.t;r.g=o.g;r.b=o.b;if(!r.e)r.e=r.m}});
  const have=new Set(q.rows.flatMap(r=>[r.m,r.mg]).filter(Boolean).map(lc));progList().forEach(o=>{if(!have.has(lc(o.n)))q.rows.push({n:AR_OF[o.n]||o.n,e:o.n,m:o.n,t:o.t,g:o.g,b:o.b,j:'وزاري',uv3:1})})}
 window.qsUnify=()=>{if(!confirm('إعادة بناء الاستمارة حسب سجلّك (كل جهاز ونوعه، بدون تكرار)؟'))return;const q=db.qstat;q.uv=0;unify(q);T('✓ قائمة موحّدة');qStatus()};
+
+/* الموقف يتبع الجرد: نفس الترتيب والأعداد، عربي + إنكليزي، والجهة من الموقف السابق */
+const qnz=s=>{s=cl(s).toLowerCase().replace(/\(.*?\)/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim().replace(/^جهاز\s+/,'').replace(/[^\p{L}\p{N}]/gu,'');return ({'تعقيمجداري':'تعقيمجداريuv','مراقبهضغطاكتروني':'مراقبهضغطالكتروني','microbialdetectionsystem':'زرعالدمالالي','ميزعمليات':'ميزعمليات'})[s]||s};
+const ENX={'اشعهمتحرك+طابعهافلامالاشعه':'Conventional Radiographic Mobile Unit (Canon MobiRex i9) + X-Ray Film Printer (Carestream)','microbialdetectionsystem':'Automated blood culture (Microbial detection system)','زرعالدمالالي':'Automated blood culture (Microbial detection system)'};
+const fixJ=j=>[...new Set(cl(j).replace(/ضمن\s*البناي[ةه]/g,'مناقلة').replace(/\s*-?\s*قيد\s*الاستهلاك/g,'').split(/\s*\+\s*/).map(cl).filter(Boolean))].join(' + ');
+function fromJard(q){const J=(db.jard&&db.jard.rows)||[];if(!J.length)return;if(!q.jmeta){q.jmeta={};(q.rows||[]).forEach(r=>{const k=qnz(r.n);if(!q.jmeta[k])q.jmeta[k]={e:r.e||'',j:r.j||''}})}
+ const seen=new Set();q.rows=J.map(r=>{const k=qnz(r.n.replace(/\s*\+\s*/g,'+'));const k2=qnz(r.n);const dup=seen.has(k2);seen.add(k2);const o=(q.jmeta[k2]||q.jmeta[k])||{};const nw=r.st==='جديد';const xr=/طابع/.test(r.n)&&/اشع/.test(r.n);
+  return{n:r.n,e:(q.jmeta[k2+'#e'])||(xr?'Conventional Radiographic Mobile Unit (Canon MobiRex i9) + X-Ray Film Printer (Carestream)':o.e)||ENX[k]||ENX[k2]||'',m:'',t:+r.qj||0,g:+r.qj||0,b:0,j:fixJ(q.jmeta[k2+'#j']||(nw&&dup?'':o.j)||(nw&&!dup?'وزاري':'')),src:'jard'}})}
 const QM=['١-٢-٣','٤-٥-٦','٧-٨-٩','١٠-١١-١٢'];
 const S=()=>{if(!db.qstat||!Array.isArray(db.qstat.rows)){db.qstat={rows:SEED.map(r=>({n:r[0],t:r[1],g:r[2],b:r[3],j:r[4],m:r[5]})),hist:{},director:'مصطفى محمد قاسم',directorT:'الطبيب الاختصاص',eng:'فرقان كاظم عبد الحسن',lastList:'',withMoh:true}}
- const q=db.qstat;if(q.uv!==4&&(db.devices||[]).length){unify(q)}if(q.uv===4)liveSync(q);if(!q.mapped){q.rows.forEach(r=>{if(r.m===undefined){const x=SEED.find(z=>z[0]===r.n);r.m=x?x[5]:''}});q.mapped=1;if(q.withMoh===undefined)q.withMoh=true}return q};
+ const q=db.qstat;if(q.src==='jard'){fromJard(q);return q}if(q.uv!==4&&(db.devices||[]).length){unify(q)}if(q.uv===4)liveSync(q);if(!q.mapped){q.rows.forEach(r=>{if(r.m===undefined){const x=SEED.find(z=>z[0]===r.n);r.m=x?x[5]:''}});q.mapped=1;if(q.withMoh===undefined)q.withMoh=true}return q};
 const mohOf=name=>{if(!name)return null;const k=name.toLowerCase();const L=(db.devices||[]).filter(d=>cl(d['أسم الجهاز']).toLowerCase()===k);if(!L.length)return {n:name,t:0,g:0,b:0};const g=L.filter(d=>stOf(d)==='صالح').length;return {n:name,t:L.length,g,b:L.length-g}};
 const mohTypes=()=>[...new Set((db.devices||[]).map(d=>cl(d['أسم الجهاز'])).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 const unmatched=()=>{const used=new Set(S().rows.map(r=>(r.m||'').toLowerCase()).filter(Boolean));return progList().filter(o=>!used.has(o.n.toLowerCase()))};
@@ -5717,7 +5725,7 @@ window.qStatus=function(){const s=S();SEL=SEL||curQ();const prev=s.hist[qKey({y:
  <div class="qs-c"><label>صالح<span><button onclick="qsInc(${i},'g',-1)">−</button><b>${AR(r.g)}</b><button onclick="qsInc(${i},'g',1)">+</button></span></label><label>عاطل<span><button onclick="qsInc(${i},'b',-1)">−</button><b class="bd">${AR(r.b)}</b><button onclick="qsInc(${i},'b',1)">+</button></span></label><label>الكلي<b class="tt">${AR(r.t)}</b></label></div>
  <input class="qs-j" value="${E(r.j)}" placeholder="الجهة المجهزة" onchange="qsEd(${i},'j',this.value)">${+r.b||r.bn?`<input class="qs-j" value="${E(r.bn||'')}" placeholder="ملاحظة العاطل (مثل: في طور الصيانة)" onchange="qsEd(${i},'bn',this.value)">`:''}
  <div class="qs-moh">🏛️ <select onchange="qsEd(${i},'m',this.value);qStatus()"><option value="">— غير موجود في البرنامج الوزاري —</option>${TY.map(t=>`<option ${t===r.m?'selected':''}>${E(t)}</option>`).join('')}</select>${r.m?(()=>{const o=mohOf(r.m);const diff=o.t!==(+r.t||0);return `<span class="${diff?'df':''}">الكلي ${AR(o.t)} • صالح ${AR(o.g)} • عاطل ${AR(o.b)}${diff?' ⚠️':''}</span>`})():''}</div></div>`).join('')}</div>
- <button class="btn secondary" style="width:100%;margin-top:8px" onclick="qsAdd()">＋ إضافة جهاز للاستمارة</button><button class="btn secondary" style="width:100%;margin-top:6px" onclick="qsUnify()">🔄 إعادة الترتيب حسب السجل</button>${s.uv===4?'<p class="qs-hint">🏛️ أجهزة البرنامج الوزاري تأخذ أعدادها منه تلقائيًا، والأسرّة والسدّيات وغيرها تُعدّل هنا.</p>':''}
+ <button class="btn secondary" style="width:100%;margin-top:8px" onclick="qsAdd()">＋ إضافة جهاز للاستمارة</button><button class="btn secondary" style="width:100%;margin-top:6px" onclick="qsUnify()">🔄 إعادة الترتيب حسب السجل</button>${s.src==='jard'?'<p class="qs-hint">🧾 الموقف يتبع الجرد السنوي: الترتيب والأعداد تُعدّل من «🧾 الجرد السنوي»، والاسم الإنكليزي والجهة تُعدّل هنا.</p>':s.uv===4?'<p class="qs-hint">🏛️ أجهزة البرنامج الوزاري تأخذ أعدادها منه تلقائيًا، والأسرّة والسدّيات وغيرها تُعدّل هنا.</p>':''}
  ${UM.length?`<div class="qs-um"><b>🏛️ في البرنامج الوزاري وغير موجودة في الاستمارة (${AR(UM.length)})</b>${UM.map(o=>`<div>${E(o.n)} — الكلي ${AR(o.t)} • صالح ${AR(o.g)}${o.b?' • عاطل '+AR(o.b):''}</div>`).join('')}<small>اربطها بجهاز في الاستمارة من القائمة 🏛️، أو تُضاف في نهاية الجدول عند التنزيل مع البرنامج الوزاري.</small></div>`:''}
  <label class="qs-opt"><input type="checkbox" id="qsMoh" ${s.withMoh!==false?'checked':''} onchange="qsSet('withMoh',this.checked)"> إضافة البرنامج الوزاري عند تنزيل الملف <small>(كل جهاز ومقابله في البرنامج الوزاري)</small></label>
  ${prev?'<p class="qs-hint">🟡 المظلّل تغيّر عن الفصل السابق • 🟢 جديد</p>':''}`
@@ -5755,8 +5763,8 @@ window.qdPdf=function(){const D=diffData();const rows=[...D.diff.map(x=>[x.r.n,x
 window.qsSel=v=>{const [y,q]=v.split('-').map(Number);SEL={y,q};qStatus()};
 window.qsTab=k=>{TAB=k;qStatus()};
 window.qsSet=(k,v)=>{S()[k]=typeof v==='boolean'?v:cl(v);save()};
-window.qsEd=(i,k,v)=>{const r=S().rows[i];if(!r)return;r[k]=cl(v);save()};
-window.qsInc=(i,k,d)=>{const r=S().rows[i];if(!r)return;if(r.m&&S().uv===4){T('🏛️ هذا الجهاز يتبع أعداد البرنامج الوزاري تلقائيًا — غيّر حالته من الأجهزة');return}r[k]=Math.max(0,(+r[k]||0)+d);r.t=(+r.g||0)+(+r.b||0);save();const sc=document.querySelector('.qs-list')?.scrollTop;qStatus();setTimeout(()=>{const l=document.querySelector('.qs-list');if(l&&sc!=null)l.scrollTop=sc},0)};
+window.qsEd=(i,k,v)=>{const q=S();const r=q.rows[i];if(!r)return;if(q.src==='jard'){if(k==='e'||k==='j'){q.jmeta=q.jmeta||{};q.jmeta[qnz(r.n)+'#'+k]=cl(v)}r[k]=cl(v);save();return}r[k]=cl(v);save()};
+window.qsInc=(i,k,d)=>{const r=S().rows[i];if(!r)return;if(S().src==='jard'){T('🧾 الأعداد تتبع الجرد السنوي — عدّلها من أيقونة الجرد');return}if(r.m&&S().uv===4){T('🏛️ هذا الجهاز يتبع أعداد البرنامج الوزاري تلقائيًا — غيّر حالته من الأجهزة');return}r[k]=Math.max(0,(+r[k]||0)+d);r.t=(+r.g||0)+(+r.b||0);save();const sc=document.querySelector('.qs-list')?.scrollTop;qStatus();setTimeout(()=>{const l=document.querySelector('.qs-list');if(l&&sc!=null)l.scrollTop=sc},0)};
 window.qsDel=i=>{const r=S().rows[i];if(!r||!confirm('حذف «'+r.n+'» من الاستمارة؟'))return;S().rows.splice(i,1);save();qStatus()};
 window.qsAdd=()=>{const n=prompt('اسم الجهاز');if(!n)return;S().rows.push({n:cl(n),t:1,g:1,b:0,j:''});save();qStatus();setTimeout(()=>{const l=document.querySelector('.qs-list');if(l)l.scrollTop=l.scrollHeight},50)};
 
@@ -5778,7 +5786,7 @@ function docsHtml(){const s=S(),Q=QM[SEL.q],Y=AR(SEL.y),R=s.rows.map(r=>[r.n,+r.
  const umLine=(o,i)=>`<tr class="um"><td>${AR(i)}.</td><td class="n">${E(o.n)}</td><td></td><td></td><td></td><td class="j">${E(o.j)}</td><td class="en">${E(o.n)}</td><td>${AR(o.t)}</td><td>${AR(o.g)}</td><td>${o.b?AR(o.b):''}</td></tr>`;
  let all=[...RR.map((x,i)=>line(x,i+1)),...(UMX.length?[`<tr class="sec"><td colspan="10">أجهزة مسجّلة في البرنامج الوزاري وغير مذكورة في الموقف</td></tr>`]:[]),...UMX.map((o,i)=>umLine(o,RR.length+i+1))];
  const tot=`<tr class="tot"><td colspan="2">المجموع</td><td>${AR(R.reduce((a,r)=>a+r[1],0))}</td><td>${AR(R.reduce((a,r)=>a+r[2],0))}</td><td>${AR(R.reduce((a,r)=>a+r[3],0))}</td><td></td>${WM?`<td>${AR((db.devices||[]).length)} جهاز</td><td>${AR(progList().reduce((a,o)=>a+o.t,0))}</td><td>${AR(progList().reduce((a,o)=>a+o.g,0))}</td><td>${AR(progList().reduce((a,o)=>a+o.b,0))}</td>`:''}</tr>`;
- const UNI=s.uv===4&&!WM;if(UNI){all.length=0;s.rows.forEach((r,i)=>all.push(`<tr><td>${AR(i+1)}.</td><td class="n">${E(r.n)}</td><td class="en">${E(r.e||'')}</td><td>${AR(+r.t||0)}</td><td>${AR(+r.g||0)}</td><td>${+r.b?AR(r.b):''}${r.bn?`<div class="bn">${E(r.bn)}</div>`:''}</td><td class="j">${E(r.j)}</td></tr>`))}
+ const UNI=(s.uv===4||s.src==='jard')&&!WM;if(UNI){all.length=0;s.rows.forEach((r,i)=>all.push(`<tr><td>${AR(i+1)}.</td><td class="n">${E(r.n)}</td><td class="en">${E(r.e||'')}</td><td>${AR(+r.t||0)}</td><td>${AR(+r.g||0)}</td><td>${+r.b?AR(r.b):''}${r.bn?`<div class="bn">${E(r.bn)}</div>`:''}</td><td class="j">${E(r.j)}</td></tr>`))}
  const head2=UNI?`<tr><th style="width:8mm">ت</th><th>اسم الجهاز</th><th>Device Name</th><th style="width:11mm">الكلي</th><th style="width:11mm">الصالح</th><th style="width:15mm">العاطل</th><th style="width:27mm">الجهة المجهزة</th></tr>`:head;
  const tot2=UNI?tot.replace('<td colspan="2">المجموع</td>','<td colspan="3">المجموع</td>'):tot;
  const per=WM?34:46;const pages=[];for(let i=0;i<all.length;i+=per){const last=i+per>=all.length;pages.push(`<div class="tpg${WM?' land':''}"><div class="frm2"><h1>الموقف الفصلي للأجهزة الطبية لمركز الحروق التخصصي للأشهر (${Q})${WM?' — مع البرنامج الوزاري':''}<br>${Y}</h1><table><thead>${head2}</thead><tbody>${all.slice(i,i+per).join('')}${last?tot2:''}</tbody></table></div></div>`)}
