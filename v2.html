@@ -1375,7 +1375,7 @@ html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.seco
 .dh-l{max-height:55vh;overflow:auto;margin-top:6px}.dh-r,.mv-r{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:9px 10px;margin-bottom:6px}.dh-r small{display:block;color:#777;font-size:12px}
 .dh-r button,.mv-r button{border:0;background:#5b3fb0;color:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;white-space:nowrap}.mv-r.out{border-color:#f0c27a;background:#fffaf0}.mv-r small{color:#666}
 .jd-q{border:1px solid #d98a1c;background:#fff7ea;color:#8a4b00;border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;font-weight:700}</style>
-</head><style>html.v2 .ma-tabs,html.v2 .ma-fab{display:none!important}html.v2 #maBody{padding-bottom:24px!important}
+</head><style>.sp-l{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px}.sp-r{display:flex;align-items:center;gap:10px;border:1px solid var(--ma-line,#e3e3e3);border-radius:12px;padding:9px 10px;background:#fff;font:inherit;text-align:right;color:inherit}.sp-r em{font-style:normal;font-weight:800;color:#5b3fb0;min-width:22px}.sp-r span{flex:1;font-weight:700;font-size:14px}.sp-r small{display:block;font-weight:400;color:#777;font-size:12px}.sp-r b{font-size:12px;border-radius:999px;padding:4px 9px;white-space:nowrap}.sp-r.s{background:#fff8ec;border-color:#f0c27a}.sp-r.s b{background:#f6d9a8;color:#7a4a00}.sp-r.d b{background:#d8f0e8;color:#0b6e4f}html.v2 .ma-tabs,html.v2 .ma-fab{display:none!important}html.v2 #maBody{padding-bottom:24px!important}
 html.v2 .v2back{display:none}html.v2 body:not([data-tab="home"]) .v2back{display:flex}
 .v2-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:24px;padding:16px 18px;margin:4px 0 14px;color:#fff;background:linear-gradient(135deg,var(--ma-pri2,#0b6f8a),var(--ma-pri,#0f8a7e))}
 .v2-top small{opacity:.85;font-size:12px}.v2-top b{display:block;font-size:19px;margin:2px 0}.v2-top span{font-size:12.5px;opacity:.9}
@@ -5853,7 +5853,7 @@ const HUBS={
  dev:{i:'🏥',t:'الأجهزة',s:'البحث، الإضافة، المقارنة بالوزاري',a:'#0f8a7e',b:'#14b8a6',x:[['🔎','قائمة الأجهزة والبحث',"maView2('list')"],['＋','إضافة جهاز جديد','maEdit()'],['📊','تقارير الأجهزة','reportsHub()']]},
  fix:{i:'🔧',t:'الأعطال والصيانة',s:'بلاغ، صيانة، أوامر الصيانة',a:'#b3261e',b:'#ef6352',x:[['🚨','بلاغ عطل','maFault()'],['🔧','تسجيل صيانة','maMaint()'],['📢','البلاغات المفتوحة',"maTab('work')"],['📄','أوامر الصيانة','mtOrders()']]},
  scan:{i:'📷',t:'الباركود والجولة',s:'مسح، جولة، ملصقات، ذمة الأقسام',a:'#37474f',b:'#78909c',x:[['📷','مسح باركود','maScan()'],['🚶','جولة الأجهزة','tourStart()'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)'],['🗂️','ذمة الأقسام وحركة الأجهزة','dhOpen()'],['🚪','ملصقات أبواب الأقسام','tourSigns()']]},
- rep:{i:'🧾',t:'الجرد والمواقف',s:'الجرد، الموقف الفصلي، الموقف الشهري',a:'#5b3fb0',b:'#8f6ff0',x:[['🧾','الجرد السنوي','jardOpen()'],['📋','الموقف الفصلي','qStatus()'],['📨','الموقف الشهري للتفتيش','monOpen()']]},
+ rep:{i:'🧾',t:'الجرد والمواقف',s:'الجرد، المواقف، فرز المستلزمات',a:'#5b3fb0',b:'#8f6ff0',x:[['🧾','الجرد السنوي','jardOpen()'],['📋','الموقف الفصلي','qStatus()'],['📨','الموقف الشهري للتفتيش','monOpen()'],['📦','فرز المستلزمات عن الأجهزة','supOpen()']]},
  arc:{i:'🗂️',t:'الأرشيف والكتب',s:'الكتب الصادرة والواردة',a:'#14895c',b:'#36b37e',x:[['🗂️','فتح الأرشيف',"maTab('docs')"],['📸','أرشفة كتاب بالكاميرا',"docOpen('');setTimeout(docQuick,250)"]]}};
 window.v2HomeHtml=function(D,c,F,P,pct,g,B){const bad=(F||[]).length,due=(window.monDue&&monDue());
  const badge={fix:bad||'',rep:due?'!':''};
@@ -5865,4 +5865,34 @@ function addBack(){const hd=document.querySelector('.ma-head');if(hd&&!hd.queryS
 setInterval(addBack,1500);addBack();
 try{if(localStorage.getItem('mapp_tab')&&!/home/.test(localStorage.getItem('mapp_tab')))setTimeout(()=>maTab('home'),300)}catch(e){}
 })();
-</script></body></html>
+</script><script>
+/* 📦 عزل المستلزمات عن الأجهزة الطبية — حسب الجرد */
+(function(){
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AR=x=>String(x??'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const FN=v=>v===''||v==null?'':Number(v).toLocaleString('en');
+const save=()=>{try{saveDB()}catch(e){}};
+const SUPK=/^سرير|سدي[ةه]|^سيت|ميزان|الطول والوزن|كفر شوز|ميز فحص|^كرسي|عربة نقل|^ستاند/;
+const J=()=>((db.jard&&db.jard.rows)||[]);
+const isSup=r=>r.cat?r.cat==='sup':SUPK.test(r.n);
+let F='sup';
+window.supOpen=function(f){if(f)F=f;const R=J();if(!R.length){toast('افتح الجرد السنوي أولاً');return}
+ const S=R.filter(isSup),Dv=R.filter(r=>!isSup(r));const sq=a=>a.reduce((x,r)=>x+(+r.qj||0),0),sc=a=>a.reduce((x,r)=>x+(+r.t||0),0);
+ const L=R.map((r,i)=>[r,i]).filter(([r])=>F==='all'||(F==='sup')===isSup(r));
+ modal('📦 المستلزمات والأجهزة الطبية',`<div class="qs-sum"><div><b>${AR(Dv.length)}</b><small>جهاز طبي (${AR(sq(Dv))})</small></div><div><b>${AR(S.length)}</b><small>مستلزم (${AR(sq(S))})</small></div><div><b style="font-size:13px">${AR(FN(sc(S)))}</b><small>كلفة المستلزمات</small></div></div>
+ <div class="qs-tabs"><button class="${F==='sup'?'on':''}" onclick="supOpen('sup')">📦 المستلزمات</button><button class="${F==='dev'?'on':''}" onclick="supOpen('dev')">🩺 الأجهزة الطبية</button><button class="${F==='all'?'on':''}" onclick="supOpen('all')">الكل</button></div>
+ <p class="qs-hint">اضغط على أي مادة لتحويلها بين «جهاز طبي» و«مستلزم». التصنيف يُحفظ ويبقى.</p>
+ <div class="sp-l">${L.map(([r,i])=>`<button class="sp-r ${isSup(r)?'s':'d'}" onclick="supTog(${i})"><em>${AR(i+1)}</em><span>${E(r.n)}<small>العدد ${AR(r.qj)}${r.t!==''?' • '+AR(FN(r.t)):''}</small></span><b>${isSup(r)?'📦 مستلزم':'🩺 جهاز'}</b></button>`).join('')}</div>`,
+ `<button class="btn secondary" onclick="closeModal()">إغلاق</button><button class="btn secondary" onclick="supOut('doc')">📝 Word</button><button class="btn" onclick="supOut('pdf')">📄 القائمتان</button>`)};
+window.supTog=function(i){const r=J()[i];if(!r)return;r.cat=isSup(r)?'dev':'sup';save();const l=document.querySelector('.sp-l'),sc=l&&l.scrollTop;supOpen();setTimeout(()=>{const l2=document.querySelector('.sp-l');if(l2&&sc!=null)l2.scrollTop=sc},0)};
+function html(){const R=J(),S=R.filter(isSup),Dv=R.filter(r=>!isSup(r));const d=(db.jard&&db.jard.date)||'';
+ const tb=(t,A)=>{const q=A.reduce((x,r)=>x+(+r.qj||0),0),c=A.reduce((x,r)=>x+(+r.t||0),0);return `<h2>${t} — ${AR(A.length)} مادة (${AR(q)})</h2><table><thead><tr><th style="width:9mm">ت</th><th>اسم المادة</th><th style="width:16mm">العدد</th><th style="width:30mm">الكلفة للمفرد</th><th style="width:32mm">الكلفة للجمع</th><th style="width:30mm">الملاحظات</th></tr></thead><tbody>${A.map((r,i)=>`<tr><td>${AR(i+1)}</td><td class="n">${E(r.n)}</td><td>${AR(r.qj)}</td><td>${AR(FN(r.u))}</td><td>${AR(FN(r.t))}</td><td class="nt">${E(r.note==='لا يوجد'?'':r.note)}</td></tr>`).join('')}<tr class="tot"><td></td><td>المجموع</td><td>${AR(q)}</td><td></td><td>${AR(FN(c))}</td><td></td></tr></tbody></table>`};
+ return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>المستلزمات والأجهزة الطبية</title><style>@page{size:A4;margin:12mm}body{font-family:'Noto Naskh Arabic','Times New Roman',serif;color:#000}h1{text-align:center;font-size:15pt;margin:0 0 2mm}.sub{text-align:center;font-size:11pt;margin-bottom:5mm}h2{font-size:13pt;margin:6mm 0 2mm}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:1.2mm;font-size:10.5pt;font-weight:700;text-align:center}th{background:#e3e3e3}td.n{text-align:right}td.nt{font-size:8.5pt}tr.tot td{background:#eee}.pb{page-break-before:always}.sg{display:flex;justify-content:space-around;margin-top:12mm;font-weight:700;text-align:center}</style></head><body>
+ <h1>فرز المستلزمات عن الأجهزة الطبية — المركز التخصصي للحروق في الديوانية</h1><div class="sub">حسب الجرد السنوي ${d?'كما في '+AR(d):''}</div>
+ ${tb('أولاً: المستلزمات',S)}<div class="pb"></div>${tb('ثانياً: الأجهزة الطبية',Dv)}
+ <div class="sg"><div>المهندس<br>فرقان كاظم عبد الحسن<br>مسؤول وحدة إدارة الأجهزة الطبية</div></div></body></html>`}
+window.supHtml=html;
+window.supOut=function(f){const h=html();if(f==='doc'){downloadBlob(new Blob(['\ufeff'+h.replace('<html ','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ')],{type:'application/msword'}),'المستلزمات_والأجهزة.doc');return}try{XP.printDoc(h,'المستلزمات_والأجهزة')}catch(e){}};
+})();
+</script>
+</body></html>
