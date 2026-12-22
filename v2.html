@@ -1375,7 +1375,7 @@ html{scroll-behavior:auto!important}body.mapp #maBody .dc-cathead>.btn:not(.seco
 .dh-l{max-height:55vh;overflow:auto;margin-top:6px}.dh-r,.mv-r{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:9px 10px;margin-bottom:6px}.dh-r small{display:block;color:#777;font-size:12px}
 .dh-r button,.mv-r button{border:0;background:#5b3fb0;color:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;white-space:nowrap}.mv-r.out{border-color:#f0c27a;background:#fffaf0}.mv-r small{color:#666}
 .jd-q{border:1px solid #d98a1c;background:#fff7ea;color:#8a4b00;border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;font-weight:700}</style>
-</head><style>.sp-l{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px}.sp-r{display:flex;align-items:center;gap:10px;border:1px solid var(--ma-line,#e3e3e3);border-radius:12px;padding:9px 10px;background:#fff;font:inherit;text-align:right;color:inherit}.sp-r em{font-style:normal;font-weight:800;color:#5b3fb0;min-width:22px}.sp-r span{flex:1;font-weight:700;font-size:14px}.sp-r small{display:block;font-weight:400;color:#777;font-size:12px}.sp-r b{font-size:12px;border-radius:999px;padding:4px 9px;white-space:nowrap}.sp-r.s{background:#fff8ec;border-color:#f0c27a}.sp-r.s b{background:#f6d9a8;color:#7a4a00}.sp-r.d b{background:#d8f0e8;color:#0b6e4f}html.v2 .ma-tabs,html.v2 .ma-fab{display:none!important}html.v2 #maBody{padding-bottom:24px!important}
+</head><style>.mx-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.mx-sum div{background:#eef6f4;border-radius:12px;padding:8px 4px;text-align:center}.mx-sum .w{background:#fff4e0}.mx-sum b{display:block;font-size:18px}.mx-sum small{font-size:10.5px;color:#666}.mx-h{font-weight:800;font-size:13.5px;margin:12px 2px 2px;color:#0b6f8a}.v2-acts small{display:block;font-weight:400;font-size:11.5px;color:#777;margin-top:2px}.mx-up{display:flex;align-items:center;gap:12px;border:2px dashed #0f8a7e;background:#f2fbf9;border-radius:16px;padding:14px;font-size:15.5px;font-weight:700;cursor:pointer}.mx-up i{font-style:normal;font-size:24px;width:34px;text-align:center}.mx-up span{flex:1}.mx-up b{opacity:.4;font-size:20px}.sp-l{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px}.sp-r{display:flex;align-items:center;gap:10px;border:1px solid var(--ma-line,#e3e3e3);border-radius:12px;padding:9px 10px;background:#fff;font:inherit;text-align:right;color:inherit}.sp-r em{font-style:normal;font-weight:800;color:#5b3fb0;min-width:22px}.sp-r span{flex:1;font-weight:700;font-size:14px}.sp-r small{display:block;font-weight:400;color:#777;font-size:12px}.sp-r b{font-size:12px;border-radius:999px;padding:4px 9px;white-space:nowrap}.sp-r.s{background:#fff8ec;border-color:#f0c27a}.sp-r.s b{background:#f6d9a8;color:#7a4a00}.sp-r.d b{background:#d8f0e8;color:#0b6e4f}html.v2 .ma-tabs,html.v2 .ma-fab{display:none!important}html.v2 #maBody{padding-bottom:24px!important}
 html.v2 .v2back{display:none}html.v2 body:not([data-tab="home"]) .v2back{display:flex}
 .v2-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:24px;padding:16px 18px;margin:4px 0 14px;color:#fff;background:linear-gradient(135deg,var(--ma-pri2,#0b6f8a),var(--ma-pri,#0f8a7e))}
 .v2-top small{opacity:.85;font-size:12px}.v2-top b{display:block;font-size:19px;margin:2px 0}.v2-top span{font-size:12.5px;opacity:.9}
@@ -5850,7 +5850,7 @@ window.mvPrint=function(){const N=NM();const L=MV();const h=`<!doctype html><htm
 (function(){if(!window.__V2)return;document.documentElement.classList.add('v2');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HUBS={
- dev:{i:'🏥',t:'الأجهزة',s:'البحث، الإضافة، المقارنة بالوزاري',a:'#0f8a7e',b:'#14b8a6',x:[['🔎','قائمة الأجهزة والبحث',"maView2('list')"],['＋','إضافة جهاز جديد','maEdit()'],['📊','تقارير الأجهزة','reportsHub()']]},
+ dev:{i:'🏥',t:'الأجهزة',s:'البحث، الإضافة، البرنامج الوزاري',a:'#0f8a7e',b:'#14b8a6',x:[['🔎','قائمة الأجهزة والبحث',"maView2('list')"],['🏛️','البرنامج الوزاري — استيراد وتصدير','mohHub()'],['＋','إضافة جهاز جديد','maEdit()'],['📊','تقارير الأجهزة','reportsHub()']]},
  fix:{i:'🔧',t:'الأعطال والصيانة',s:'بلاغ، صيانة، أوامر الصيانة',a:'#b3261e',b:'#ef6352',x:[['🚨','بلاغ عطل','maFault()'],['🔧','تسجيل صيانة','maMaint()'],['📢','البلاغات المفتوحة',"maTab('work')"],['📄','أوامر الصيانة','mtOrders()']]},
  scan:{i:'📷',t:'الباركود والجولة',s:'مسح، جولة، ملصقات، ذمة الأقسام',a:'#37474f',b:'#78909c',x:[['📷','مسح باركود','maScan()'],['🚶','جولة الأجهزة','tourStart()'],['🏷️','طباعة الملصقات','printLabelsFor(db.devices)'],['🗂️','ذمة الأقسام وحركة الأجهزة','dhOpen()'],['🚪','ملصقات أبواب الأقسام','tourSigns()']]},
  rep:{i:'🧾',t:'الجرد والمواقف',s:'الجرد، المواقف، فرز المستلزمات',a:'#5b3fb0',b:'#8f6ff0',x:[['🧾','الجرد السنوي','jardOpen()'],['📋','الموقف الفصلي','qStatus()'],['📨','الموقف الشهري للتفتيش','monOpen()'],['📦','فرز المستلزمات عن الأجهزة','supOpen()']]},
@@ -5893,6 +5893,45 @@ function html(){const R=J(),S=R.filter(isSup),Dv=R.filter(r=>!isSup(r));const d=
  <div class="sg"><div>المهندس<br>فرقان كاظم عبد الحسن<br>مسؤول وحدة إدارة الأجهزة الطبية</div></div></body></html>`}
 window.supHtml=html;
 window.supOut=function(f){const h=html();if(f==='doc'){downloadBlob(new Blob(['\ufeff'+h.replace('<html ','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" ')],{type:'application/msword'}),'المستلزمات_والأجهزة.doc');return}try{XP.printDoc(h,'المستلزمات_والأجهزة')}catch(e){}};
+})();
+</script>
+<script>
+/* 🏛️ البرنامج الوزاري: استيراد وتصدير بكل التفاصيل */
+(function(){
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cl=v=>String(v??'').replace(/\s+/g,' ').trim();
+const nil=v=>{v=cl(v);return !v||/^(غير متوفر|لا يوجد|غير محدد|-|—|[.,،…\s]+)$/.test(v)};
+const COLS=["الترميز","مسار المؤسسة","أسم الجهاز","دائرة الصحة","الشركه المصنعة","الموديــل","سريال نمبر","الحالة","بلد المنشاء","مكان تنصيب الجهاز","توافر الأجهزة","المكتب المجهز","جهة الشراء","رقم عقد التجهيز","رقم عقد الضمان","تأريخ التنصيب","تأريخ بدء الضمان","تأريخ انتهاء الضمان","الملاحظات"];
+const LB={'أسم الجهاز':'اسم الجهاز','الشركه المصنعة':'الشركة المصنعة','الموديــل':'الموديل','سريال نمبر':'الرقم التسلسلي','بلد المنشاء':'بلد المنشأ','مكان تنصيب الجهاز':'مكان التنصيب','تأريخ التنصيب':'تاريخ التنصيب','تأريخ بدء الضمان':'بدء الضمان','تأريخ انتهاء الضمان':'انتهاء الضمان'};
+const D=()=>(db.devices||[]).slice().sort((a,b)=>(+a._seq||0)-(+b._seq||0));
+const NEED=['سريال نمبر','الموديــل','الشركه المصنعة','بلد المنشاء','تأريخ التنصيب','مكان تنصيب الجهاز','المكتب المجهز','جهة الشراء','رقم عقد التجهيز'];
+const td=()=>new Date().toISOString().slice(0,10);
+function stats(){const L=D();const noMoh=L.filter(d=>nil(d._moh)),noEd=L.filter(d=>nil(d['عدل في'])),miss=L.filter(d=>NEED.some(f=>nil(d[f])));let pend=0;try{pend=window.MORE?MORE.pending().length:0}catch(e){}return{L,noMoh,noEd,miss,pend}}
+window.mohHub=function(){const s=stats();
+ window.maSheet(`<h3 class="ma-st">🏛️ البرنامج الوزاري</h3><p class="qs-hint">نظام المؤسسات الصحية (app2.moh.gov.iq) ⇄ برنامجك</p>
+ <div class="mx-sum"><div><b>${s.L.length}</b><small>جهاز ببرنامجك</small></div><div class="w"><b>${s.noMoh.length}</b><small>بدون رقم وزاري</small></div><div class="w"><b>${s.miss.length}</b><small>بيانات ناقصة</small></div><div><b>${s.pend}</b><small>تعديل للنقل</small></div></div>
+ <div class="mx-h">📥 من البرنامج الوزاري إلى هنا</div>
+ <div class="v2-acts"><label class="mx-up"><input type="file" accept=".xlsx" hidden onchange="mohUp(this.files[0])"><i>📥</i><span>استيراد ملف «تصدير» الوزاري (xlsx)<small>يقارن تلقائيًا: المطابق، الناقص عندك، الناقص عندهم، المختلف</small></span><b>‹</b></label>
+ <button onclick="maClose();setTimeout(()=>maFull('moh'),60)"><i>🔄</i><span>نتيجة آخر مطابقة<small>إدخال الناقص بمساعد النسخ واللصق، واستيراد أجهزتهم</small></span><b>‹</b></button></div>
+ <div class="mx-h">📤 من هنا إلى البرنامج الوزاري</div>
+ <div class="v2-acts">
+ <button onclick="mxExp('all')"><i>📊</i><span>كل أجهزتي بصيغة الوزارة (Excel)<small>${s.L.length} جهاز بنفس أعمدة البرنامج الوزاري وترتيبها</small></span><b>‹</b></button>
+ <button onclick="mxExp('new')"><i>➕</i><span>الأجهزة غير المرحّلة للوزارة (Excel)<small>${s.noMoh.length} جهاز بدون رقم وزاري — جاهزة للإدخال</small></span><b>‹</b></button>
+ <button onclick="maClose();setTimeout(()=>maFull('mohq'),60)"><i>📌</i><span>التعديلات بانتظار النقل للوزاري<small>${s.pend} تعديل عملته هنا ولم يُنقل بعد</small></span><b>‹</b></button></div>
+ <div class="mx-h">📋 قائمة المتابعة</div>
+ <div class="v2-acts">
+ <button onclick="mxExp('miss')"><i>⚠️</i><span>الأجهزة ذات البيانات الناقصة (Excel)<small>لكل جهاز الحقول الناقصة بالاسم</small></span><b>‹</b></button>
+ <button onclick="mxExp('noed')"><i>🕒</i><span>أجهزة لم يُعدَّل عليها أبدًا (Excel)<small>${s.noEd.length} جهاز</small></span><b>‹</b></button>
+ <button onclick="mxExp('full')"><i>🗂️</i><span>التفاصيل الكاملة لكل الأجهزة (Excel)<small>كل الحقول + الرقم الوزاري + من أدخل وعدّل ومتى</small></span><b>‹</b></button></div>`)};
+window.mohUp=function(f){if(!f)return;maClose();setTimeout(()=>{try{maFull('moh')}catch(e){}setTimeout(()=>{try{mohLoad(f)}catch(e){toast('تعذّر قراءة الملف',true)}},120)},60)};
+window.mxExp=function(k){const s=stats();const X=window.XP;const cols=COLS.map(f=>({h:LB[f]||f,w:/الملاحظات/.test(f)?40:/مسار|أسم/.test(f)?28:16}));const row=d=>COLS.map(f=>f==='الترميز'?(cl(d[f])?String(cl(d[f])).padStart(6,'0'):''):cl(d[f]));
+ try{if(k==='all')X.xlsx([{name:'الأجهزة',title:'كل الأجهزة بصيغة البرنامج الوزاري — '+td(),columns:cols,rows:s.L.map(row)}],'الأجهزة_بصيغة_الوزارة_'+td());
+ else if(k==='new')X.xlsx([{name:'للإدخال',title:'أجهزة غير مرحّلة للبرنامج الوزاري — '+td(),columns:cols,rows:s.noMoh.map(row)}],'أجهزة_للإدخال_في_الوزارة_'+td());
+ else if(k==='miss')X.xlsx([{name:'بيانات ناقصة',title:'أجهزة بياناتها ناقصة — '+td(),columns:[{h:'ت',w:6},{h:'الرقم الوزاري',w:12},{h:'اسم الجهاز',w:32},{h:'الرقم التسلسلي',w:18},{h:'المكان',w:20},{h:'الحقول الناقصة',w:50}],rows:s.miss.map(d=>[d._seq,cl(d._moh),cl(d['أسم الجهاز']),nil(d['سريال نمبر'])?'—':cl(d['سريال نمبر']),cl(d['مكان تنصيب الجهاز']),NEED.filter(f=>nil(d[f])).map(f=>LB[f]||f).join('، ')])}],'بيانات_ناقصة_'+td());
+ else if(k==='noed')X.xlsx([{name:'لم يُعدّل',title:'أجهزة لم يُعدَّل عليها — '+td(),columns:[{h:'ت',w:6},{h:'الرقم الوزاري',w:12},{h:'اسم الجهاز',w:32},{h:'الموديل',w:18},{h:'الرقم التسلسلي',w:18},{h:'المكان',w:20},{h:'أُدخل في',w:16}],rows:s.noEd.map(d=>[d._seq,cl(d._moh),cl(d['أسم الجهاز']),cl(d['الموديــل']),nil(d['سريال نمبر'])?'—':cl(d['سريال نمبر']),cl(d['مكان تنصيب الجهاز']),cl(d['أدخل في'])])}],'لم_يعدل_عليها_'+td());
+ else{const keys=[...new Set(s.L.flatMap(d=>Object.keys(d)).filter(x=>!/^_(uid)$/.test(x)))];const order=['_seq','_moh',...COLS,'المدخل','أدخل في','المعدل','عدل في'];const ks=[...order.filter(x=>keys.includes(x)),...keys.filter(x=>!order.includes(x))];
+  X.xlsx([{name:'التفاصيل الكاملة',title:'التفاصيل الكاملة للأجهزة — '+td(),columns:ks.map(x=>({h:x==='_seq'?'ت':x==='_moh'?'الرقم الوزاري':(LB[x]||x),w:/الملاحظات/.test(x)?40:/مسار|أسم/.test(x)?28:14})),rows:s.L.map(d=>ks.map(x=>cl(d[x])))}],'التفاصيل_الكاملة_'+td())}
+ toast('✓ جاري التنزيل')}catch(e){console.error(e);toast('تعذّر التصدير',true)}};
 })();
 </script>
 </body></html>
