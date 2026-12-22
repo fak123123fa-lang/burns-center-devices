@@ -412,6 +412,14 @@ async function admin(req, action) {
   }
   if (action === "status") { const c = await cfg(true); const us = await rest("burns_tg_users?select=chat_id,name,role,linked_at&order=linked_at"); return J({ configured: !!(c.token && c.bot_username), username: c.bot_username || null, users: us || [] }); }
   if (action === "backup") { const n = await sendBackup(await owners()); return J({ ok: true, sent: n }); }
+  if (action === "senddoc") {
+    const name = String(body.name || "file.html").slice(0, 120), cap = String(body.caption || "").slice(0, 900);
+    const b64 = String(body.b64 || ""); if (!b64 || b64.length > 14000000) return J({ error: "bad_file" }, 400);
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const to = await owners(); let n = 0;
+    for (const ch of to) { const r = await sendDoc(ch, name, bytes, cap, String(body.mime || "text/html")); if (r && r.ok) n++; }
+    return J({ ok: true, sent: n });
+  }
   if (action === "unlink") { await rest(`burns_tg_users?chat_id=eq.${+body.chat_id}`, { method: "DELETE", prefer: "return=minimal" }); return J({ ok: true }); }
   return J({ error: "unknown" }, 400);
 }
